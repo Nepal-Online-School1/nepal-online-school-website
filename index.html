@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nepal Online School — Nepal's biggest free learning platform. Free courses from Grade 1 to postgraduate, IT, Lok Sewa, entrance exams, languages, and more. No fees, ever.">
+<meta name="keywords" content="Nepal Online School, free education Nepal, SEE preparation, NEB preparation, Lok Sewa, free courses Nepal, online learning Nepal, CMAT, BCA, BBS, Nursing, CCNA, IT Nepal">
+<meta property="og:title" content="Nepal Online School — Free Learning for Every Nepali">
+<meta property="og:description" content="Nepal's biggest free online learning platform. 630K+ YouTube community, Grade 1 to postgraduate. No fees, ever.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nepalonlineschool.org">
+<title>Nepal Online School (NOS) — Nepal's Biggest Free Learning Platform</title>
+<style>
+  :root{
+    --crimson:#C8102E; --crimson-dark:#9C0C22;
+    --himalaya-blue:#0B6E76; --himalaya-dark:#084F55;
+    --sky-tint:#EAF2FC; --ink:#16202B; --ink-soft:#4A5568;
+    --paper:#FFFFFF; --cream:#FCFBF8; --gold:#E2A33D; --line:#E3E7EE;
+    --radius:14px; --shadow:0 4px 20px rgba(0,0,0,.08);
+    --display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+    --body:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    --mono:Consolas,Menlo,"Courier New",monospace;
+  }
+  [data-theme="dark"]{
+    --ink:#E8EDF4; --ink-soft:#A0AEC0; --paper:#111827; --cream:#1a2235;
+    --sky-tint:#162030; --line:#2D3748; --crimson:#E8364F; --himalaya-blue:#14A5B0; --gold:#F0B84A;
+  }
+  *{box-sizing:border-box;transition:background-color .2s,color .2s,border-color .2s;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:700;margin:0 0 .4em 0;color:var(--himalaya-blue);}
+  h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.08;color:var(--ink);}
+  h2{font-size:clamp(1.6rem,2.6vw,2.2rem);}
+  h3{font-size:1.15rem;color:var(--ink);}
+  p{color:var(--ink-soft);margin:0 0 1em 0;}
+  a{color:var(--himalaya-blue);}
+  img{max-width:100%;height:auto;}
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--crimson);font-weight:700;margin-bottom:.6em;display:flex;align-items:center;gap:.5em;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  section{padding:84px 0;}
+  .tint{background:var(--sky-tint);}
+  .cream-bg{background:var(--cream);}
+  .pennant{width:14px;height:14px;flex:none;display:inline-block;}
+
+  /* ── NAV ── */
+  nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  [data-theme="dark"] nav{background:rgba(17,24,39,.97);}
+  .navwrap{max-width:1120px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--ink);white-space:nowrap;text-decoration:none;}
+  .brand-logo{width:40px;height:40px;border-radius:8px;object-fit:contain;background:var(--sky-tint);padding:2px;}
+  .brand-logo-placeholder{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--himalaya-blue),var(--crimson));display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:#fff;font-size:.75rem;flex:none;}
+  .navlinks{display:flex;flex-wrap:wrap;gap:1px;justify-content:flex-end;align-items:center;}
+  .navlinks a{font-size:.78rem;color:var(--ink-soft);text-decoration:none;padding:6px 8px;border-radius:7px;font-weight:600;}
+  .navlinks a:hover{background:var(--sky-tint);color:var(--himalaya-blue);}
+  /* Dropdown */
+  .nav-item{position:relative;}
+  .nav-item:hover .dropdown{display:block;}
+  .dropdown{display:none;position:absolute;top:100%;left:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:200px;padding:8px;z-index:200;}
+  .dropdown a{display:block;padding:8px 12px;border-radius:8px;font-size:.82rem;color:var(--ink-soft);font-weight:600;}
+  .dropdown a:hover{background:var(--sky-tint);color:var(--himalaya-blue);}
+  .dropdown-group{padding:6px 12px 2px;font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--crimson);font-weight:700;}
+  .nav-actions{display:flex;align-items:center;gap:8px;}
+  .theme-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.8rem;color:var(--ink-soft);display:flex;align-items:center;gap:4px;transition:.2s;}
+  .theme-btn:hover{background:var(--sky-tint);}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px;}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;}
+  .mobile-menu{display:none;position:fixed;inset:0;top:62px;background:var(--paper);z-index:99;padding:16px 28px;border-top:1px solid var(--line);overflow-y:auto;}
+  .mobile-menu.open{display:block;}
+  .mobile-menu a{display:block;font-size:1rem;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;}
+  .mobile-section{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;color:var(--crimson);font-weight:700;padding:14px 0 4px;letter-spacing:.1em;}
+  @media(max-width:920px){.navlinks{display:none;}.hamburger{display:flex;}}
+
+  /* ── SEARCH BAR ── */
+  .search-bar{background:var(--himalaya-blue);padding:12px 0;}
+  .search-inner{display:flex;gap:10px;align-items:center;}
+  .search-inner input{flex:1;padding:10px 16px;border-radius:999px;border:none;font-size:.92rem;background:rgba(255,255,255,.15);color:#fff;outline:none;}
+  .search-inner input::placeholder{color:rgba(255,255,255,.6);}
+  .search-inner input:focus{background:rgba(255,255,255,.22);}
+  .search-inner button{padding:10px 20px;border-radius:999px;border:none;background:#fff;color:var(--himalaya-blue);font-weight:700;cursor:pointer;font-size:.88rem;transition:.2s;}
+  .search-inner button:hover{background:var(--cream);}
+  #search-results{background:rgba(255,255,255,.08);border-radius:12px;padding:16px;margin-top:10px;display:none;border:1px solid rgba(255,255,255,.15);}
+  #search-results.active{display:block;}
+
+  /* ── BUTTONS ── */
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;border:2px solid transparent;transition:.2s;}
+  .btn-primary{background:var(--crimson);color:#fff;}
+  .btn-primary:hover{background:var(--crimson-dark);transform:translateY(-1px);box-shadow:0 4px 14px rgba(200,16,46,.35);}
+  .btn-outline{border-color:var(--himalaya-blue);color:var(--himalaya-blue);}
+  .btn-outline:hover{background:var(--himalaya-blue);color:#fff;transform:translateY(-1px);}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* ── HERO ── */
+  .ridge{display:block;width:100%;height:56px;margin:0;}
+  .hero{padding-top:60px;padding-bottom:52px;}
+  .herogrid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center;}
+  @media(max-width:860px){.herogrid{grid-template-columns:1fr;}}
+  .heroimg{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,var(--himalaya-blue),var(--crimson));box-shadow:var(--shadow);}
+  .heroimg img{width:100%;height:100%;object-fit:cover;display:block;}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--sky-tint);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:700;color:var(--himalaya-blue);margin-bottom:16px;}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+  /* ── STATS ── */
+  .statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line);}
+  @media(max-width:700px){.statbar{grid-template-columns:repeat(2,1fr);}}
+  .stat b{display:block;font-family:var(--mono);font-size:1.85rem;color:var(--crimson);}
+  .stat span{font-size:.75rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+
+  /* ── TRUST STRIP ── */
+  .trust-strip{display:flex;gap:0;overflow:hidden;background:var(--himalaya-blue);color:#dbe6f8;font-size:.8rem;font-weight:700;}
+  .trust-item{padding:10px 20px;border-right:1px solid rgba(255,255,255,.15);white-space:nowrap;display:flex;align-items:center;gap:6px;}
+
+  /* ── COURSE FILTER ── */
+  .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+  .filter-btn{padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;}
+  .filter-btn.active,.filter-btn:hover{border-color:var(--himalaya-blue);background:var(--himalaya-blue);color:#fff;}
+
+  /* ── CARDS ── */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr;}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.25s;position:relative;overflow:hidden;}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+  .card .tag{font-family:var(--mono);font-size:.7rem;color:var(--himalaya-blue);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px;display:block;}
+  .card-icon{font-size:1.8rem;margin-bottom:10px;display:block;}
+  .course-card{cursor:pointer;}
+  .course-card[data-hidden="true"]{display:none;}
+  .course-badge{position:absolute;top:12px;right:12px;background:var(--crimson);color:#fff;font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:999px;font-family:var(--mono);text-transform:uppercase;}
+
+  /* ── GRADE GRID ── */
+  .grade-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px;}
+  @media(max-width:700px){.grade-grid{grid-template-columns:repeat(3,1fr);}}
+  .grade-btn{text-align:center;padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:var(--paper);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:700;font-size:.85rem;transition:.2s;display:block;}
+  .grade-btn:hover{border-color:var(--himalaya-blue);background:var(--himalaya-blue);color:#fff;}
+  .grade-level{font-size:.65rem;text-transform:uppercase;color:var(--ink-soft);font-family:var(--mono);}
+
+  /* ── PHOTO ── */
+  .photo{width:100%;border-radius:var(--radius);margin:24px 0;max-height:380px;object-fit:cover;display:block;}
+
+  /* ── STEPS ── */
+  .steps{display:flex;gap:18px;flex-wrap:wrap;}
+  .step{flex:1;min-width:170px;display:flex;gap:12px;align-items:flex-start;}
+  .stepnum{width:34px;height:34px;border-radius:50%;background:var(--crimson);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;flex:none;}
+
+  /* ── QUOTE ── */
+  blockquote{margin:0;padding:22px;background:var(--paper);border-left:4px solid var(--crimson);border-radius:0 10px 10px 0;font-style:italic;color:var(--ink);}
+  blockquote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);}
+
+  /* ── TIMELINE ── */
+  .timeline{border-left:2px solid var(--line);padding-left:26px;margin-left:6px;}
+  .tlitem{position:relative;padding-bottom:28px;}
+  .tlitem::before{content:"";position:absolute;left:-32px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--himalaya-blue);}
+  .tlyear{font-family:var(--mono);color:var(--crimson);font-weight:700;font-size:.85rem;}
+
+  /* ── FOUNDER CARD ── */
+  .founder-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .founder-photo{width:100%;height:220px;object-fit:cover;display:block;background:linear-gradient(160deg,var(--himalaya-blue),var(--crimson));}
+  .founder-photo-placeholder{width:100%;height:220px;background:linear-gradient(160deg,var(--himalaya-blue),var(--crimson));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;}
+  .founder-photo-placeholder .avatar-circle{width:90px;height:90px;border-radius:50%;border:4px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:700;font-family:var(--mono);background:rgba(255,255,255,.15);margin-bottom:10px;}
+  .founder-photo-placeholder p{font-size:.78rem;opacity:.8;margin:0;}
+  .founder-body{padding:22px;}
+
+  /* ── TESTIMONIALS ── */
+  .testimonial-wrap{overflow:hidden;position:relative;}
+  .testimonial-track{display:flex;gap:20px;transition:transform .5s ease;}
+  .testimonial-card{flex:0 0 calc(33.333% - 14px);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:250px;}
+  @media(max-width:760px){.testimonial-card{flex:0 0 88%;}}
+  .testimonial-stars{color:var(--gold);font-size:1rem;margin-bottom:8px;}
+  .testimonial-author{display:flex;align-items:center;gap:12px;margin-top:14px;}
+  .testimonial-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--himalaya-blue),var(--crimson));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;font-family:var(--mono);flex:none;}
+  .testimonial-nav{display:flex;gap:10px;margin-top:18px;}
+  .testimonial-nav button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--paper);cursor:pointer;font-size:1rem;color:var(--ink);transition:.2s;}
+  .testimonial-nav button:hover{background:var(--himalaya-blue);color:#fff;border-color:var(--himalaya-blue);}
+
+  /* ── COUNTER ── */
+  .counter{display:inline-block;}
+
+  /* ── ANNOUNCEMENT ── */
+  .announcement{background:var(--crimson);color:#fff;text-align:center;padding:10px 48px;font-size:.85rem;font-weight:600;position:relative;}
+  .announcement a{color:#fff;text-decoration:underline;}
+  .announcement .close-btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;cursor:pointer;font-size:1.1rem;opacity:.8;}
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:200;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);text-decoration:none;animation:float 3s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  .whatsapp-float svg{width:30px;height:30px;fill:#fff;}
+  .whatsapp-tooltip{position:absolute;right:68px;background:var(--ink);color:#fff;font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:.2s;}
+  .whatsapp-float:hover .whatsapp-tooltip{opacity:1;}
+
+  /* ── IMPACT TABLE ── */
+  .impact-table{width:100%;border-collapse:collapse;margin-top:18px;}
+  .impact-table th{text-align:left;padding:10px 12px;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--crimson);border-bottom:2px solid var(--line);}
+  .impact-table td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink-soft);}
+  .impact-table td:first-child{font-weight:700;color:var(--ink);}
+
+  /* ── FAQ ── */
+  .faq-item{border-bottom:1px solid var(--line);padding:18px 0;}
+  .faq-question{cursor:pointer;font-weight:700;font-size:.98rem;display:flex;justify-content:space-between;align-items:center;color:var(--ink);}
+  .faq-question::after{content:"+";font-size:1.3rem;color:var(--himalaya-blue);transition:.3s;}
+  .faq-item.open .faq-question::after{content:"−";}
+  .faq-answer{display:none;padding:12px 0 4px;color:var(--ink-soft);}
+  .faq-item.open .faq-answer{display:block;}
+
+  /* ── DOMAIN BADGES ── */
+  .domain-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .domain-badge{background:var(--sky-tint);border:1px solid var(--himalaya-blue);color:var(--himalaya-blue);font-family:var(--mono);font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:999px;}
+
+  /* ── BACK TO TOP ── */
+  .back-top{position:fixed;bottom:90px;right:24px;z-index:199;width:44px;height:44px;border-radius:50%;background:var(--himalaya-blue);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 4px 12px rgba(11,110,118,.35);}
+  .back-top.visible{display:flex;}
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--crimson),var(--himalaya-blue));z-index:300;transition:width .1s;}
+
+  /* ── FOOTER ── */
+  footer{background:var(--himalaya-blue);color:#dbe6f8;padding:52px 0 24px;}
+  footer h4{color:#fff;font-family:var(--display);margin-bottom:12px;}
+  footer a{color:#c9dafb;text-decoration:none;font-size:.86rem;display:block;margin-bottom:6px;}
+  footer a:hover{color:#fff;}
+  .footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;}
+  @media(max-width:760px){.footgrid{grid-template-columns:1fr 1fr;}}
+  .footbottom{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:18px;font-size:.76rem;color:#a9c1e6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .social-links{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .social-link{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:8px;padding:6px 12px;color:#fff;text-decoration:none;font-size:.78rem;font-weight:600;transition:.2s;}
+  .social-link:hover{background:rgba(255,255,255,.25);}
+
+  /* ── UTILITY ── */
+  .skip-link{position:absolute;top:-40px;left:0;background:var(--crimson);color:#fff;padding:8px 16px;border-radius:0 0 8px 0;z-index:300;font-weight:700;transition:top .2s;}
+  .skip-link:focus{top:0;}
+  .chip{display:inline-block;font-size:.7rem;background:var(--sky-tint);color:var(--himalaya-blue);padding:3px 10px;border-radius:999px;font-weight:700;margin:2px;}
+  ul.styled{color:var(--ink-soft);padding-left:20px;}
+  ul.styled li{margin-bottom:6px;}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement" id="announcement">
+  🎓 New batch enrollments open for 2026! <a href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank">Join as Student or Teacher →</a>
+  <button class="close-btn" onclick="document.getElementById('announcement').style.display='none'" aria-label="Close">✕</button>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navwrap">
+    <a href="#home" class="brand">
+      <!-- Replace with: <img src="images/nos-logo.png" class="brand-logo" alt="Nepal Online School Logo"> -->
+      <div class="brand-logo-placeholder" aria-hidden="true">NOS</div>
+      Nepal Online School
+    </a>
+    <div class="navlinks" role="menubar">
+      <a href="#home">Home</a>
+      <div class="nav-item">
+        <a href="#courses" style="display:flex;align-items:center;gap:3px;">Learn ▾</a>
+        <div class="dropdown">
+          <div class="dropdown-group">By Level</div>
+          <a href="#primary">Primary (Gr 1–6)</a>
+          <a href="#secondary">Secondary (Gr 7–12)</a>
+          <a href="#higher">Higher Education</a>
+          <a href="#it-education">IT & Computer</a>
+          <div class="dropdown-group" style="margin-top:8px;">By Goal</div>
+          <a href="#exam-prep">Exam Preparation</a>
+          <a href="#language-courses">Language Learning</a>
+          <a href="#spirituality">Spirituality</a>
+        </div>
+      </div>
+      <a href="#about">About</a>
+      <a href="#impact">Impact</a>
+      <a href="#roadmap">Roadmap</a>
+      <div class="nav-item">
+        <a href="#get-involved" style="display:flex;align-items:center;gap:3px;">Get Involved ▾</a>
+        <div class="dropdown">
+          <a href="#volunteer">Volunteer</a>
+          <a href="#volunteer">Be a Mentor</a>
+          <a href="#partners">Partner</a>
+          <a href="#support">Donate</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact">Report a Bug</a>
+        </div>
+      </div>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙 Dark</button>
+      <a class="btn btn-primary" href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank" style="padding:8px 16px;font-size:.8rem;">Join Free</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">🏠 Home</a>
+  <div class="mobile-section">Learn</div>
+  <a href="#courses" onclick="closeMobile()">📚 All Courses</a>
+  <a href="#primary" onclick="closeMobile()">🏫 Primary (Grade 1–6)</a>
+  <a href="#secondary" onclick="closeMobile()">📖 Secondary (Grade 7–12)</a>
+  <a href="#higher" onclick="closeMobile()">🎓 Higher Education</a>
+  <a href="#it-education" onclick="closeMobile()">💻 IT & Computer</a>
+  <a href="#exam-prep" onclick="closeMobile()">📝 Exam Preparation</a>
+  <a href="#language-courses" onclick="closeMobile()">🗣️ Languages</a>
+  <a href="#spirituality" onclick="closeMobile()">🕉️ Spirituality</a>
+  <div class="mobile-section">Organization</div>
+  <a href="#about" onclick="closeMobile()">ℹ️ About Us</a>
+  <a href="#impact" onclick="closeMobile()">📊 Our Impact</a>
+  <a href="#roadmap" onclick="closeMobile()">🗺️ Roadmap</a>
+  <div class="mobile-section">Get Involved</div>
+  <a href="#volunteer" onclick="closeMobile()">🤝 Volunteer / Be a Mentor</a>
+  <a href="#partners" onclick="closeMobile()">🏢 Partners</a>
+  <a href="#support" onclick="closeMobile()">❤️ Support / Donate</a>
+  <a href="#faq" onclick="closeMobile()">❓ FAQ</a>
+  <a href="#contact" onclick="closeMobile()">📞 Contact</a>
+  <div style="margin-top:16px;">
+    <a class="btn btn-primary" href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank">Join as Student or Teacher →</a>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar" role="search">
+  <div class="wrap">
+    <div class="search-inner">
+      <input type="search" id="siteSearch" placeholder="Search courses, grades, subjects, exams…" aria-label="Search NOS">
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <div id="search-results" role="region" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip" role="complementary" aria-label="Key facts">
+  <div class="trust-item">✅ Free Learning</div>
+  <div class="trust-item">🇳🇵 Nepali Context</div>
+  <div class="trust-item">📚 Grade 1 to Postgraduate</div>
+  <div class="trust-item">💻 IT & Digital Skills</div>
+  <div class="trust-item">🏔️ All 77 Districts</div>
+  <div class="trust-item">📱 Mobile-First</div>
+</div>
+
+<main id="main-content">
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="herogrid">
+      <div>
+        <div class="badge"><span class="dot"></span> Nepal's Biggest Free Learning Platform</div>
+        <div class="eyebrow">
+          <svg class="pennant" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2 L14 6 L2 10 Z" fill="#C8102E"/><path d="M2 8 L12 11 L2 14 Z" fill="#0B6E76"/></svg>
+          Learn • Educate • Grow Nepal · Est. 2017
+        </div>
+        <h1>Learn Without Limits.<br>Grow Without Leaving Anyone Behind.</h1>
+        <p style="font-size:1.06rem;max-width:500px;">Nepal Online School makes high-quality learning accessible to students and lifelong learners across Nepal — from Grade 1 school subjects and exam preparation to IT, languages, professional skills, and beyond. No fees. No barriers. No matter which district you call home.</p>
+        <div class="btnrow" style="margin-bottom:16px;">
+          <a class="btn btn-primary" href="#courses">Start Learning Free</a>
+          <a class="btn btn-outline" href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank">Join as Student or Teacher</a>
+        </div>
+        <div class="domain-badges">
+          <a href="https://nepalonlineschool.org" class="domain-badge" target="_blank">nepalonlineschool.org</a>
+          <a href="https://nepalonlineschool.com" class="domain-badge" target="_blank">nepalonlineschool.com</a>
+          <a href="https://nepalonlineschool.academy" class="domain-badge" target="_blank">nepalonlineschool.academy</a>
+        </div>
+        <div class="statbar">
+          <div class="stat"><b><span class="counter" data-target="630" data-suffix="K+">0</span></b><span>YouTube Community</span></div>
+          <div class="stat"><b><span class="counter" data-target="70000" data-suffix="+">0</span></b><span>Students Reached</span></div>
+          <div class="stat"><b><span class="counter" data-target="32" data-suffix="K+">0</span></b><span>Free Videos</span></div>
+          <div class="stat"><b>2017</b><span>Founded</span></div>
+        </div>
+      </div>
+      <div class="heroimg">
+        <img src="images/computer-lab.jpg" alt="NOS students in a computer lab session" loading="eager" width="560" height="700">
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#EAF2FC"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#C8102E" opacity="0.18"/></svg>
+
+<!-- ══════════════ START WHERE YOU ARE ══════════════ -->
+<section class="tint" style="padding:52px 0;">
+  <div class="wrap">
+    <div class="eyebrow">One platform, many starting points</div>
+    <h2>Start Where You Are.</h2>
+    <p style="max-width:680px;">Whether you are preparing for SEE, studying Class 11–12, preparing for a university entrance, strengthening your English, learning IT, or returning to education after a gap — NOS helps you find a practical next step.</p>
+    <div class="grid4" style="margin-top:28px;">
+      <div class="card"><span class="card-icon">🏫</span><h3>School Learning</h3><p>Primary, middle, secondary — SEE and NEB-aligned support from Grade 1 to 12.</p><a href="#courses">Browse →</a></div>
+      <div class="card"><span class="card-icon">📝</span><h3>Entrance & Competitive</h3><p>CMAT, KUUMAT, PUMAT, BCA, Loksewa and PSC exam preparation.</p><a href="#exam-prep">Browse →</a></div>
+      <div class="card"><span class="card-icon">💻</span><h3>IT & Digital Skills</h3><p>Computer basics, CCNA, Linux, BSc.CSIT, cybersecurity and career-focused IT.</p><a href="#it-education">Browse →</a></div>
+      <div class="card"><span class="card-icon">🌐</span><h3>Language & Life Skills</h3><p>English, Nepali, professional skills, and career readiness.</p><a href="#language-courses">Browse →</a></div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#EAF2FC"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#0B6E76" opacity="0.15"/></svg>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">Our story</div>
+    <h2>A School Without Walls. A Community Without Borders.</h2>
+    <div class="herogrid">
+      <div>
+        <p>Working under the lotus feet of God for His grandeur, we are a team of highly motivated individuals working to eradicate the problems we faced in education. The amalgamation of pragmatic experience and a responsibility of reawakening the love of our motherland, we are creating quality video lectures on academic education, skill-oriented programs, and creative contents on art, music, and spirituality.</p>
+        <p>Nepal Online School was founded in 2017 by Nabin Bhattarai, an IT professional who saw talented students across Nepal held back not by ability, but by access — to qualified teachers, up-to-date study materials, and internet-friendly learning tools that actually worked on the devices and connections students had.</p>
+        <p>We are also conducting online bootcamps, awareness programs, motivation series, and expert counseling on various fields as requested by students and professionals.</p>
+
+        <h3 style="margin-top:26px;">Mission</h3>
+        <p>To expand equitable access to high-quality education for learners in Nepal and Nepali-speaking communities through free digital learning, structured skills development, educator collaboration, and responsible use of technology.</p>
+
+        <h3>Vision</h3>
+        <p>A Nepal where every learner — regardless of location, income, age, gender, disability, school background, or stage of life — can access knowledge, develop practical skills, and participate confidently in a changing world.</p>
+
+        <blockquote style="margin-top:20px;">तमसो मा ज्योतिर्गमय<br><span style="font-size:.85rem;">"Tamaso Maa Jyotir-Gamaya" — Lead me from darkness into light.</span><cite>The philosophy behind why NOS exists</cite></blockquote>
+      </div>
+
+      <!-- FOUNDER CARD -->
+      <div class="founder-card">
+        <!-- Replace placeholder with: <img src="images/nabin-bhattarai.jpg" class="founder-photo" alt="Nabin Bhattarai, Founder & CEO of Nepal Online School"> -->
+        <div class="founder-photo-placeholder">
+          <div class="avatar-circle">NB</div>
+          <p>📸 Founder photo — add images/nabin-bhattarai.jpg</p>
+        </div>
+        <div class="founder-body">
+          <span class="tag">Founder & CEO</span>
+          <h3 style="margin-bottom:4px;">Nabin Bhattarai</h3>
+          <p style="font-size:.88rem;">A technology leader with a background spanning systems engineering, enterprise IT, and education technology. Founded NOS in 2017 to bridge enterprise-grade technology with grassroots learning across Nepal.</p>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;">
+            <span class="chip">MCSE</span><span class="chip">CCNA/CCNP</span><span class="chip">CompTIA A+</span><span class="chip">Network+</span><span class="chip">Security+</span><span class="chip">Cloud+</span><span class="chip">CySA+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY THIS MATTERS -->
+    <h3 style="margin-top:52px;">Talent is everywhere. Educational opportunity is not.</h3>
+    <p style="max-width:760px;">A learner's future should not depend on whether a qualified teacher lives nearby, whether a family can afford private tuition, or whether a student is in Kathmandu or a remote district. NOS uses digital education, open access, community teaching, and technology to reduce those barriers.</p>
+
+    <div class="impact-table">
+      <table style="width:100%;border-collapse:collapse;margin-top:0;">
+        <tr><th style="text-align:left;padding:10px 12px;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--crimson);border-bottom:2px solid var(--line);">Challenge</th><th style="text-align:left;padding:10px 12px;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--crimson);border-bottom:2px solid var(--line);">How NOS Can Respond</th></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px;font-weight:700;">Geographic inequality</td><td style="padding:10px 12px;color:var(--ink-soft);">Specialist teachers, exam preparation, and advanced courses accessible from any district.</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px;font-weight:700;">Cost pressure</td><td style="padding:10px 12px;color:var(--ink-soft);">Tuition, coaching, and travel costs eliminated — all core content is permanently free.</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px;font-weight:700;">Teacher & resource gaps</td><td style="padding:10px 12px;color:var(--ink-soft);">Video lessons, notes, and explanations available 24/7, supplementing local teachers.</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 12px;font-weight:700;">Digital divide</td><td style="padding:10px 12px;color:var(--ink-soft);">Mobile-first, low-bandwidth design ensures learning works on basic devices and slow connections.</td></tr>
+        <tr><td style="padding:10px 12px;font-weight:700;">School-to-work gap</td><td style="padding:10px 12px;color:var(--ink-soft);">IT skills, professional courses, and career guidance connect education with real opportunities.</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:50px;">Nepal's Education by the Numbers</h3>
+    <div class="statbar" style="border-top:none;">
+      <div class="stat"><b>37.1%</b><span>meet foundational reading benchmarks, age 7–14</span></div>
+      <div class="stat"><b>30.6%</b><span>meet foundational numeracy benchmarks</span></div>
+      <div class="stat"><b>32.1%</b><span>reach minimum Grade 8 math proficiency</span></div>
+      <div class="stat"><b>49.1%</b><span>enter Grade 1 developmentally on track</span></div>
+    </div>
+    <p style="font-size:.78rem;margin-top:12px;color:var(--ink-soft);">Source: Nepal MICS 2024–25; World Bank Nepal Human Capital Review 2025; ERO NASA Grade 8. NOS exists to complement Nepal's schools, teachers, and national education system — not replace them.</p>
+
+    <h3 style="margin-top:50px;">Our Values</h3>
+    <div class="grid3">
+      <div class="card"><span class="card-icon">🚪</span><h3>Access for All</h3><p>No tuition, no admission test, no login paywall — ever.</p></div>
+      <div class="card"><span class="card-icon">🏔️</span><h3>Built for Nepal</h3><p>Low-bandwidth, mobile-first, in the languages students actually use.</p></div>
+      <div class="card"><span class="card-icon">👩‍🏫</span><h3>Teachers Matter</h3><p>Technology strengthens educators and expands their reach — it doesn't erase their role.</p></div>
+      <div class="card"><span class="card-icon">🔬</span><h3>Quality Over Volume</h3><p>Lessons should be accurate, understandable, current, and useful — not just numerous.</p></div>
+      <div class="card"><span class="card-icon">🔍</span><h3>Transparency</h3><p>Clear about governance, money, partnerships, impact, and limitations.</p></div>
+      <div class="card"><span class="card-icon">🌱</span><h3>Skills Lead Somewhere</h3><p>Learning connects theory with practice, careers, service, and new possibilities.</p></div>
+    </div>
+
+    <h3 style="margin-top:50px;">Milestones</h3>
+    <div class="timeline">
+      <div class="tlitem"><div class="tlyear">2017</div><div>Nepal Online School founded; first free study materials published by Nabin Bhattarai.</div></div>
+      <div class="tlitem"><div class="tlyear">2020</div><div>Remote learning becomes critical during COVID-19. NOS expands content rapidly to serve students across Nepal.</div></div>
+      <div class="tlitem"><div class="tlyear">2023</div><div>YouTube community surpasses 500K subscribers across three channels; 70,000+ students reached nationwide.</div></div>
+      <div class="tlitem"><div class="tlyear">2026</div><div>630K+ YouTube community. Formalizing NOS as a structured nonprofit with the official website, expanded programs, and three domains: .org, .com, and .academy.</div></div>
+    </div>
+
+    <!-- OUR ECOSYSTEM -->
+    <h3 style="margin-top:50px;">Three Connected Ideas. One Mission.</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid var(--crimson);">
+        <h3>Nepal Online School</h3>
+        <p>The open-access public learning foundation — free lessons, educational videos, exam support, and learning resources for a broad audience. Academic syllabus from LKG to master's level.</p>
+        <a href="#courses">Explore Learning →</a>
+      </div>
+      <div class="card" style="border-top:4px solid var(--himalaya-blue);">
+        <h3>NOS Academy</h3>
+        <p>The structured learning layer — organized courses, skills pathways, projects, assessments, instructor-led programs, and certificates of completion where appropriate.</p>
+        <a href="https://nepalonlineschool.academy" target="_blank">NOS Academy →</a>
+      </div>
+      <div class="card" style="border-top:4px solid var(--gold);">
+        <h3>Nepal Online University <span style="font-size:.72rem;background:var(--sky-tint);color:var(--himalaya-blue);padding:2px 8px;border-radius:999px;font-weight:700;vertical-align:middle;">Future Vision</span></h3>
+        <p>A long-term vision for accessible higher learning, research, and digital academic opportunity — to be realized through proper legal, regulatory, and accreditation pathways.</p>
+        <a href="#roadmap">See the Roadmap →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#FCFBF8"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#C8102E" opacity="0.15"/></svg>
+
+<!-- ══════════════ COURSES ══════════════ -->
+<section id="courses" class="cream-bg">
+  <div class="wrap">
+    <div class="eyebrow">100% free, always</div>
+    <h2>What do you want to learn today?</h2>
+    <p style="max-width:640px;">Academic syllabus covered from LKG to Master's level. Computer and IT professional courses. Entrance preparation. Language courses. Soft skills, art, music, and spirituality. All free.</p>
+
+    <div class="steps" style="margin:28px 0 40px;">
+      <div class="step"><div class="stepnum">1</div><div><h3>Join for free</h3><p>Fill out the <a href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank">Student/Teacher Form</a>.</p></div></div>
+      <div class="step"><div class="stepnum">2</div><div><h3>Choose your level</h3><p>Pick a grade, exam track, or subject.</p></div></div>
+      <div class="step"><div class="stepnum">3</div><div><h3>Learn at your pace</h3><p>Works on low data and basic smartphones.</p></div></div>
+    </div>
+
+    <!-- PRIMARY LEVEL -->
+    <div id="primary">
+      <h3 style="margin-bottom:6px;">📚 Primary Level Courses (Grade 1–6)</h3>
+      <p style="margin-bottom:14px;">Foundation subjects aligned with Nepal's national curriculum for early learners.</p>
+      <div class="grade-grid">
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 1</div><div class="grade-level">Primary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 2</div><div class="grade-level">Primary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 3</div><div class="grade-level">Primary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 4</div><div class="grade-level">Primary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 5</div><div class="grade-level">Primary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 6</div><div class="grade-level">Primary</div></a>
+      </div>
+    </div>
+
+    <!-- SECONDARY LEVEL -->
+    <div id="secondary" style="margin-top:44px;">
+      <h3 style="margin-bottom:6px;">📖 Secondary Level Courses (Grade 7–12)</h3>
+      <p style="margin-bottom:14px;">Comprehensive coverage of SEE (Grade 10) and NEB (Grade 11–12), plus grades 7–9.</p>
+      <div class="grade-grid">
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 7</div><div class="grade-level">Secondary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 8</div><div class="grade-level">Secondary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank"><div>Grade 9</div><div class="grade-level">Secondary</div></a>
+        <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" class="grade-btn" target="_blank" style="border-color:var(--crimson);"><div>Grade 10</div><div class="grade-level">SEE</div></a>
+        <a href="https://www.youtube.com/channel/UCIb5jcvwT63b6LmFzhm5Uvg" class="grade-btn" target="_blank" style="border-color:var(--crimson);"><div>Grade 11</div><div class="grade-level">NEB</div></a>
+        <a href="https://www.youtube.com/channel/UCIb5jcvwT63b6LmFzhm5Uvg" class="grade-btn" target="_blank" style="border-color:var(--crimson);"><div>Grade 12</div><div class="grade-level">NEB</div></a>
+      </div>
+    </div>
+
+    <!-- HIGHER LEVEL -->
+    <div id="higher" style="margin-top:44px;">
+      <h3 style="margin-bottom:6px;">🎓 Higher Level Courses</h3>
+      <p style="margin-bottom:16px;">Bachelor's and professional courses spanning business, nursing, IT, and public service.</p>
+      <div class="grid3">
+        <div class="card course-card" data-category="higher"><span class="card-icon">💉</span><span class="tag">Healthcare</span><div class="course-badge">FREE</div><h3>Nursing</h3><p>Nursing entrance and curriculum support for aspiring healthcare professionals.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch lessons →</a></div>
+        <div class="card course-card" data-category="higher"><span class="card-icon">🖥️</span><span class="tag">IT</span><div class="course-badge">FREE</div><h3>BIM</h3><p>Bachelor of Information Management — full curriculum support.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch lessons →</a></div>
+        <div class="card course-card" data-category="higher"><span class="card-icon">📊</span><span class="tag">Business</span><div class="course-badge">FREE</div><h3>BBS / BBA</h3><p>Bachelor of Business Studies / Administration support for commerce students.</p><a href="https://www.youtube.com/@nepalonlineuniversity1349/videos" target="_blank">Nepal Online University →</a></div>
+        <div class="card course-card" data-category="higher"><span class="card-icon">💻</span><span class="tag">Computing</span><div class="course-badge">FREE</div><h3>BCA</h3><p>Bachelor of Computer Applications — entrance preparation and curriculum support.</p><a href="https://www.youtube.com/channel/UCIb5jcvwT63b6LmFzhm5Uvg" target="_blank">NOS Academy →</a></div>
+        <div class="card course-card" data-category="higher"><span class="card-icon">🏛️</span><span class="tag">Civil Service</span><div class="course-badge">FREE</div><h3>Lok Sewa / PSC Nepal</h3><p>Structured preparation for Public Service Commission exams at all levels.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch lessons →</a></div>
+      </div>
+    </div>
+
+    <!-- EXAM PREP -->
+    <div id="exam-prep" style="margin-top:44px;">
+      <h3 style="margin-bottom:6px;">📝 Entrance & Competitive Exam Preparation</h3>
+      <p style="margin-bottom:16px;">Focused preparation for Nepal's major entrance and competitive examinations.</p>
+      <div class="grid3">
+        <div class="card"><span class="card-icon">🎓</span><span class="tag">Management</span><h3>CMAT</h3><p>Central Management Admission Test — MBA entrance preparation.</p></div>
+        <div class="card"><span class="card-icon">🔬</span><span class="tag">Science</span><h3>PUMAT / KUUMAT</h3><p>Pokhara University and Kathmandu University entrance preparation.</p></div>
+        <div class="card"><span class="card-icon">💻</span><span class="tag">IT</span><h3>BCA Entrance</h3><p>Entrance examination preparation for BCA programs across Nepal.</p></div>
+        <div class="card"><span class="card-icon">⚕️</span><span class="tag">Health</span><h3>Nursing Entrance</h3><p>Nursing entrance preparation for BPKIHS, IOM, and affiliated colleges.</p></div>
+        <div class="card"><span class="card-icon">🏛️</span><span class="tag">Civil Service</span><h3>Lok Sewa / PSC</h3><p>All levels: Section Officer, Nayab Subba, and other PSC positions.</p></div>
+        <div class="card"><span class="card-icon">🏫</span><span class="tag">School Exit</span><h3>SEE (Grade 10)</h3><p>Secondary Education Examination — full preparation and past papers.</p></div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE CHANNELS -->
+    <h3 style="margin-top:44px;">Watch Free Lessons on YouTube</h3>
+    <div class="grid3">
+      <div class="card" style="text-align:center;border-top:4px solid var(--crimson);">
+        <span class="card-icon">▶️</span>
+        <h3>NOS Main Channel</h3>
+        <p>School subjects, SEE, Lok Sewa, IT, and more. 630K+ subscribers.</p>
+        <a class="btn btn-primary" href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank" style="margin-top:8px;display:inline-block;padding:9px 18px;font-size:.82rem;">Subscribe →</a>
+      </div>
+      <div class="card" style="text-align:center;border-top:4px solid var(--himalaya-blue);">
+        <span class="card-icon">▶️</span>
+        <h3>NOS Academy</h3>
+        <p>Bridge courses, entrance prep, and post-SEE guidance.</p>
+        <a class="btn btn-outline" href="https://www.youtube.com/channel/UCIb5jcvwT63b6LmFzhm5Uvg" target="_blank" style="margin-top:8px;display:inline-block;padding:9px 18px;font-size:.82rem;">Subscribe →</a>
+      </div>
+      <div class="card" style="text-align:center;border-top:4px solid var(--gold);">
+        <span class="card-icon">▶️</span>
+        <h3>Nepal Online University</h3>
+        <p>Higher education content for BBS, BBA, and beyond.</p>
+        <a class="btn btn-outline" href="https://www.youtube.com/@nepalonlineuniversity1349/videos" target="_blank" style="margin-top:8px;display:inline-block;padding:9px 18px;font-size:.82rem;">Subscribe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#FFFFFF"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#0B6E76" opacity="0.15"/></svg>
+
+<!-- ══════════════ IT EDUCATION ══════════════ -->
+<section id="it-education">
+  <div class="wrap">
+    <div class="eyebrow">कम्प्युटर शिक्षा सबैको लागि · IT Education for All</div>
+    <h2>Computer & IT Skills — Nepal's Digital Future Starts Here.</h2>
+    <p style="max-width:680px;">From basic computer literacy for students to professional IT certifications — NOS builds Nepal's digital workforce, one free lesson at a time.</p>
+    <div class="grid3" style="margin-top:28px;">
+      <div class="card"><span class="card-icon">🗺️</span><h3>IT Career Guidelines</h3><p>How to start and grow an IT career in Nepal — pathways, certifications, and industry guidance.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch →</a></div>
+      <div class="card"><span class="card-icon">🌐</span><h3>Networking (CCNA)</h3><p>Cisco Certified Network Associate preparation — one of the most in-demand IT credentials in Nepal.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch →</a></div>
+      <div class="card"><span class="card-icon">🐧</span><h3>Linux</h3><p>Practical Linux skills for developers, sysadmins, and IT professionals.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch →</a></div>
+      <div class="card"><span class="card-icon">🎓</span><h3>BSc.CSIT</h3><p>Bachelor of Science in Computer Science and Information Technology support.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch →</a></div>
+      <div class="card"><span class="card-icon">🖥️</span><h3>Class 8–10 Computer</h3><p>School-level computer education aligned with Nepal's curriculum for Grades 8, 9, and 10.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch →</a></div>
+      <div class="card"><span class="card-icon">🔐</span><h3>Cybersecurity & Cloud</h3><p>Security+, Cloud+, CySA+ and other globally relevant IT skills taught in Nepali context.</p><a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch →</a></div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#EAF2FC"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#C8102E" opacity="0.18"/></svg>
+
+<!-- ══════════════ LANGUAGE + SPIRITUALITY ══════════════ -->
+<section class="tint">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+      <div id="language-courses">
+        <div class="eyebrow">🗣️ Language Learning</div>
+        <h2>Learn in Nepali. Learn for the World.</h2>
+        <p>Students understand complex ideas better when learning connects with their language and context. NOS teaches in Nepali while opening pathways to English and global knowledge.</p>
+        <div class="card" style="margin-top:16px;">
+          <span class="card-icon">🇬🇧</span>
+          <h3>English Language</h3>
+          <p>Reading, writing, speaking, and listening — from basic to professional English.</p>
+          <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch lessons →</a>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <span class="card-icon">🇳🇵</span>
+          <h3>Nepali Language</h3>
+          <p>Grammar, writing, and comprehension — for school curriculum and daily use.</p>
+          <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch lessons →</a>
+        </div>
+      </div>
+      <div id="spirituality">
+        <div class="eyebrow">🕉️ Spirituality</div>
+        <h2>Rooted in Tradition. Open to All.</h2>
+        <p>NOS integrates Nepal's deep spiritual and cultural heritage alongside the modern academic curriculum — connecting learners with their roots while preparing them for the world.</p>
+        <div class="card" style="margin-top:16px;">
+          <span class="card-icon">🕉️</span>
+          <h3>Vedic Studies</h3>
+          <p>Traditional Vedic learning, Sanskrit foundations, and philosophical teachings.</p>
+          <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch lessons →</a>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <span class="card-icon">🧘</span>
+          <h3>Yoga & Meditation</h3>
+          <p>Practical yoga and meditation classes for wellbeing, focus, and inner growth.</p>
+          <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank">Watch lessons →</a>
+        </div>
+      </div>
+    </div>
+    @media(max-width:760px){.lang-spirit-grid{grid-template-columns:1fr;}}
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#FFFFFF"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#0B6E76" opacity="0.15"/></svg>
+
+<!-- ══════════════ PROGRAMS ══════════════ -->
+<section id="programs">
+  <div class="wrap">
+    <div class="eyebrow">Beyond the course catalog</div>
+    <h2>Structured Programs That Go Deeper.</h2>
+    <img class="photo" src="images/teacher-whiteboard.jpg" alt="NOS teacher leading a lesson" loading="lazy">
+    <div class="grid3" style="margin-top:28px;">
+      <div class="card"><span class="card-icon">🎯</span><h3>Helping Dropout Students</h3><p>Free counseling, tutoring, and skill development for high school and college dropout students.</p></div>
+      <div class="card"><span class="card-icon">📖</span><h3>Share Books & Notes</h3><p>A contributor-driven program collecting and redistributing books and notes across Nepal.</p></div>
+      <div class="card"><span class="card-icon">📐</span><h3>Foundational Catch-Up Program</h3><p>Short, targeted practice grouped by skill level rather than grade — for learners behind their peers.</p></div>
+      <div class="card"><span class="card-icon">🎬</span><h3>Video Learning Library</h3><p>Class-by-class, subject-by-subject video lessons across three YouTube channels. 32K+ videos.</p></div>
+      <div class="card"><span class="card-icon">🏘️</span><h3>Rural Outreach Program</h3><p>Partnering with local schools and community centers to bring NOS access on-site.</p></div>
+      <div class="card"><span class="card-icon">🌱</span><h3>Mentorship & Scholarship Program</h3><p>Pairs students with mentors and, where funded, small scholarships for exam fees and devices.</p></div>
+      <div class="card"><span class="card-icon">👩‍🏫</span><h3>Teacher Training Program</h3><p>Free training on digital teaching tools, content creation, and assessment for local educators.</p></div>
+      <div class="card"><span class="card-icon">🎭</span><h3>Art, Music & Culture</h3><p>Creative content celebrating Nepal's culture, arts, and musical traditions.</p></div>
+      <div class="card"><span class="card-icon">💬</span><h3>Online Bootcamps & Counseling</h3><p>Bootcamps, awareness programs, motivation series, and expert counseling on request.</p></div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#EAF2FC"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#C8102E" opacity="0.18"/></svg>
+
+<!-- ══════════════ IMPACT ══════════════ -->
+<section id="impact" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">The numbers behind the mission</div>
+    <h2>Measure More Than Views.</h2>
+    <p style="max-width:760px;">Digital reach matters, but education is ultimately about what learners understand, complete, apply, and achieve. Here's what we track and are building toward.</p>
+
+    <div class="statbar" style="border-top:none;margin-bottom:40px;">
+      <div class="stat"><b><span class="counter" data-target="630" data-suffix="K+">0</span></b><span>YouTube Subscribers</span></div>
+      <div class="stat"><b><span class="counter" data-target="70000" data-suffix="+">0</span></b><span>Students Reached</span></div>
+      <div class="stat"><b><span class="counter" data-target="85" data-suffix="M+">0</span></b><span>Video Views</span></div>
+      <div class="stat"><b><span class="counter" data-target="77" data-suffix="/77">0</span></b><span>Districts Covered</span></div>
+    </div>
+
+    <table class="impact-table">
+      <tr><th>Impact Dimension</th><th>What NOS Plans to Measure</th></tr>
+      <tr><td>Access</td><td>Unique learners reached by district and province</td></tr>
+      <tr><td>Reach</td><td>Districts, municipalities, and provinces served</td></tr>
+      <tr><td>Learning</td><td>Pre/post assessment improvement in core subjects</td></tr>
+      <tr><td>Equity</td><td>Rural and underserved learners reached vs. urban</td></tr>
+      <tr><td>Completion</td><td>Students who finish a full course or exam prep track</td></tr>
+      <tr><td>Volunteers</td><td>Active volunteers and verified contribution hours</td></tr>
+    </table>
+
+    <!-- TESTIMONIALS -->
+    <h3 style="margin-top:50px;">What Students & Teachers Say</h3>
+    <div class="testimonial-wrap">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p style="font-style:italic;color:var(--ink);">"NOS helped me prepare for my SEE exam without any coaching fees. The videos are clear and easy to follow even on slow internet in Chitwan."</p>
+          <div class="testimonial-author"><div class="testimonial-avatar">RK</div><div><strong style="display:block;font-size:.88rem;">Ramesh K.</strong><span style="font-size:.76rem;color:var(--ink-soft);">SEE Graduate, Chitwan</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p style="font-style:italic;color:var(--ink);">"I was a school dropout and thought my future was over. NOS gave me the skills and confidence to continue learning and get a job in IT."</p>
+          <div class="testimonial-author"><div class="testimonial-avatar">SP</div><div><strong style="display:block;font-size:.88rem;">Sita P.</strong><span style="font-size:.76rem;color:var(--ink-soft);">Dropout Program, Kaski</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p style="font-style:italic;color:var(--ink);">"As a teacher in a remote village, NOS gave me access to digital teaching methods I could never have afforded to learn elsewhere."</p>
+          <div class="testimonial-author"><div class="testimonial-avatar">BT</div><div><strong style="display:block;font-size:.88rem;">Bikash T.</strong><span style="font-size:.76rem;color:var(--ink-soft);">Teacher, Humla District</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p style="font-style:italic;color:var(--ink);">"The Lok Sewa content saved me thousands in coaching fees. I passed my PSC exam on the first attempt."</p>
+          <div class="testimonial-author"><div class="testimonial-avatar">MG</div><div><strong style="display:block;font-size:.88rem;">Manisha G.</strong><span style="font-size:.76rem;color:var(--ink-soft);">PSC Exam Passer, Pokhara</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p style="font-style:italic;color:var(--ink);">"My daughter in Mustang passed her NEB with distinction thanks to NOS. No teacher in our area teaches these subjects well."</p>
+          <div class="testimonial-author"><div class="testimonial-avatar">DP</div><div><strong style="display:block;font-size:.88rem;">Dawa P.</strong><span style="font-size:.76rem;color:var(--ink-soft);">Parent, Mustang District</span></div></div>
+        </div>
+      </div>
+      <div class="testimonial-nav">
+        <button onclick="slideTestimonial(-1)" aria-label="Previous">←</button>
+        <button onclick="slideTestimonial(1)" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#FFFFFF"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#0B6E76" opacity="0.15"/></svg>
+
+<!-- ══════════════ ROADMAP ══════════════ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow">Where we're going</div>
+    <h2>A Transparent 1, 3, 5 &amp; 10-Year Plan.</h2>
+    <div class="card" style="border-left:4px solid var(--gold);background:var(--cream);">⚠️ This roadmap describes NOS's strategic direction. Timelines depend on funding, partnerships, and organizational capacity.</div>
+    <div class="timeline" style="margin-top:36px;">
+      <div class="tlitem">
+        <div class="tlyear">Year 1 — Organize &amp; Strengthen</div>
+        <div class="grid3" style="margin-top:14px;">
+          <div class="card"><span class="card-icon">🏛️</span><h3>Governance</h3><p>Board/advisory structure, child-safeguarding, privacy policies, and legal registration.</p></div>
+          <div class="card"><span class="card-icon">🌐</span><h3>Website &amp; Content</h3><p>Modern website; index and search existing content; bilingual Nepali/English experience.</p></div>
+          <div class="card"><span class="card-icon">📊</span><h3>Evidence Foundation</h3><p>Lesson-review standards, pilot assessments, baseline impact methodology.</p></div>
+        </div>
+      </div>
+      <div class="tlitem">
+        <div class="tlyear">Year 3 — Structure &amp; Scale</div>
+        <ul class="styled" style="margin-top:10px;">
+          <li>Expand NOS Academy pathways — organized courses, skills tracks, projects, and assessments</li>
+          <li>Onboard more verified educators and launch a structured volunteer network</li>
+          <li>Publish the first NOS Annual Impact Report</li>
+          <li>Build low-bandwidth offline package for remote districts</li>
+          <li>Form institutional partnerships with schools, NGOs, and technology companies</li>
+        </ul>
+      </div>
+      <div class="tlitem">
+        <div class="tlyear">Year 5 — National Learning Infrastructure</div>
+        <p style="max-width:760px;margin-top:10px;">Broad, trusted learning catalog across school, exams, technology, professional skills, and lifelong learning. Stronger teacher-development programs. Research and evaluation capability. Scholarship and community-learning models.</p>
+      </div>
+      <div class="tlitem" style="padding-bottom:0;">
+        <div class="tlyear">Year 10 — Nepal Online University Vision</div>
+        <p style="max-width:760px;margin-top:10px;">Subject to legal and accreditation pathways, evolve Nepal Online University through authorized partnerships or appropriate institutional structures — supporting research, advanced learning, digital libraries, and globally connected Nepali education. <em>This is a long-term vision. Any formal academic awards will be introduced only in compliance with applicable laws, regulatory approvals, and accreditation standards.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#EAF2FC"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#C8102E" opacity="0.18"/></svg>
+
+<!-- ══════════════ GET INVOLVED ══════════════ -->
+<section id="get-involved" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Give your time &amp; expertise</div>
+    <h2 id="volunteer">The Next Great Lesson May Come From You.</h2>
+    <p style="max-width:700px;">Teachers, professors, students, professionals, engineers, nurses, artists, language experts, researchers, designers, and community leaders can contribute knowledge. NOS welcomes all mission-aligned contributors.</p>
+    <div class="grid3" style="margin-top:28px;">
+      <div class="card"><span class="card-icon">📚</span><h3>Teach / Record Lessons</h3><p>Record lessons or lead sessions in your subject of expertise. All grade levels and subjects needed.</p></div>
+      <div class="card"><span class="card-icon">🔍</span><h3>Review &amp; Verify</h3><p>Check academic accuracy, examples, assessments, and sources for lessons already published.</p></div>
+      <div class="card"><span class="card-icon">✍️</span><h3>Content &amp; Translation</h3><p>Write, edit, or translate materials between Nepali and English.</p></div>
+      <div class="card"><span class="card-icon">🌱</span><h3>Be a Mentor</h3><p>Guide students one-on-one with study habits, career decisions, and confidence.</p></div>
+      <div class="card"><span class="card-icon">⚙️</span><h3>Tech &amp; Platform</h3><p>Web development, accessibility, search, LMS, data, cybersecurity, and infrastructure.</p></div>
+      <div class="card"><span class="card-icon">📢</span><h3>Community &amp; Outreach</h3><p>Help more students and schools discover NOS. Connect us with communities who need it most.</p></div>
+    </div>
+    <div class="btnrow" style="margin-top:28px;">
+      <a class="btn btn-primary" href="https://forms.gle/CoYBs6ppzaTkUxKH9" target="_blank">Apply to Volunteer</a>
+      <a class="btn btn-outline" href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank">Join as Teacher</a>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#FFFFFF"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#0B6E76" opacity="0.15"/></svg>
+
+<!-- ══════════════ PARTNERS ══════════════ -->
+<section id="partners">
+  <div class="wrap">
+    <div class="eyebrow">Build it together</div>
+    <h2>No single organization can expand educational opportunity alone.</h2>
+    <p style="max-width:680px;">NOS seeks mission-aligned partnerships that add expertise, access, technology, learning resources, research capability, mentorship, or sustainable support.</p>
+    <div class="grid3" style="margin-top:28px;">
+      <div class="card"><span class="card-icon">🏛️</span><h3>Government &amp; Public Education</h3><p>Curriculum alignment, digital literacy, teacher support, and appropriately governed content collaborations.</p></div>
+      <div class="card"><span class="card-icon">🏫</span><h3>Schools &amp; Colleges</h3><p>Share learning resources, teacher development, supplemental digital learning, and learner referrals.</p></div>
+      <div class="card"><span class="card-icon">🌍</span><h3>NGOs &amp; International Organizations</h3><p>Joint programs, funding, and shared reporting on educational outcomes.</p></div>
+      <div class="card"><span class="card-icon">🏢</span><h3>Corporate &amp; CSR Partners</h3><p>Sponsor specific programs, courses, or districts. Fund devices or connectivity for students.</p></div>
+      <div class="card"><span class="card-icon">📡</span><h3>Telecom &amp; Technology Partners</h3><p>Cloud, devices, software, security, AI, and reducing data costs for students.</p></div>
+      <div class="card"><span class="card-icon">🌏</span><h3>Nepali Diaspora</h3><p>Teach, mentor, sponsor, research, connect institutions, and bring global expertise back home.</p></div>
+    </div>
+    <div class="btnrow" style="margin-top:20px;">
+      <a class="btn btn-outline" href="#contact">Become a Partner →</a>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#EAF2FC"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#C8102E" opacity="0.18"/></svg>
+
+<!-- ══════════════ SUPPORT ══════════════ -->
+<section id="support" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Keep knowledge open</div>
+    <h2>Help Keep Learning Free. Help It Reach Further.</h2>
+    <p style="max-width:680px;">Free education still has a real cost: educators, production, editing, platform hosting, accessibility, technology, learner support, and community outreach. Your support keeps NOS free for every student.</p>
+    <div class="grid3" style="margin-top:28px;">
+      <div class="card"><span class="card-icon">💝</span><h3>One-Time Donation</h3><p>Any amount helps cover content creation, hosting, and outreach costs.</p></div>
+      <div class="card"><span class="card-icon">📅</span><h3>Monthly Giving</h3><p>Predictable support that helps us plan programs with confidence.</p></div>
+      <div class="card"><span class="card-icon">🎓</span><h3>Sponsor a Student</h3><p>Fund a scholarship, exam fee, or device for one student who needs it most.</p></div>
+      <div class="card"><span class="card-icon">🏢</span><h3>Corporate Sponsorship</h3><p>Sponsor a course, district, or program under your organization's name.</p></div>
+      <div class="card"><span class="card-icon">📦</span><h3>In-Kind Support</h3><p>Devices, mobile data, or hosting and technical services directly benefit students.</p></div>
+      <div class="card"><span class="card-icon">🎪</span><h3>Fundraise for Us</h3><p>Run your own campaign or event in support of NOS's mission.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:28px;">
+      <div class="card"><span class="card-icon">🚫</span><h3>No Ads, Ever</h3><p>NOS will never run advertising or sell student data to cover costs.</p></div>
+      <div class="card"><span class="card-icon">📋</span><h3>Published Transparency</h3><p>We're building systems to publish what it actually costs to reach one student.</p></div>
+    </div>
+    <div class="card" style="margin-top:24px;border-left:4px solid var(--himalaya-blue);">
+      💳 To donate now, contact us directly at <a href="mailto:info@nepalonlineschool.com">info@nepalonlineschool.com</a> or <a href="mailto:nepalonlineschool@gmail.com">nepalonlineschool@gmail.com</a>. An online donation system will be added once payment processing and legal compliance requirements are confirmed.
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#FFFFFF"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#0B6E76" opacity="0.15"/></svg>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Common questions</div>
+    <h2>Frequently Asked Questions</h2>
+    <div style="max-width:760px;margin-top:24px;">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Is Nepal Online School free?</div>
+        <div class="faq-answer">A large part of NOS learning is designed to remain freely accessible. If NOS Academy introduces optional services or programs with fees in the future, they will be clearly labeled before enrollment. Core educational content stays free — permanently.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Who can learn with NOS?</div>
+        <div class="faq-answer">Anyone. NOS serves school students (Grade 1–12), SEE and NEB candidates, university learners, professionals, teachers, job seekers, adults returning to education, and Nepali learners around the world.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Is NOS Academy a university?</div>
+        <div class="faq-answer">No. NOS Academy is the structured course and skills-learning initiative within the broader NOS ecosystem. It should not be represented as a degree-granting university.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Is Nepal Online University already accredited?</div>
+        <div class="faq-answer">No. Nepal Online University is currently a long-term vision. Any future formal academic awards will be introduced only in compliance with applicable laws, regulatory approvals, accreditation standards, and institutional partnerships.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Which domains does NOS use?</div>
+        <div class="faq-answer">NOS operates three domains: <a href="https://nepalonlineschool.org" target="_blank">nepalonlineschool.org</a> (main nonprofit site), <a href="https://nepalonlineschool.com" target="_blank">nepalonlineschool.com</a> (alternate access), and <a href="https://nepalonlineschool.academy" target="_blank">nepalonlineschool.academy</a> (NOS Academy platform).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Can I volunteer as a teacher?</div>
+        <div class="faq-answer">Yes. NOS welcomes qualified educators, subject experts, university students, professionals, reviewers, translators, mentors, designers, editors, and technologists. Use the Volunteer Form to apply.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">How can I report a mistake in a lesson?</div>
+        <div class="faq-answer">Contact NOS directly with the lesson title or link, the timestamp if relevant, and a short explanation of the error. We will review and correct verified mistakes as quickly as practical.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">How does NOS protect children and learner data?</div>
+        <div class="faq-answer">NOS collects only what students, teachers, and volunteers submit directly through Google Forms, plus standard website analytics. NOS does not sell or share personal data and does not run advertising. Formal safeguarding and privacy policies are being finalized as part of Year 1 governance work.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Can my school or organization partner with NOS?</div>
+        <div class="faq-answer">Yes. NOS can explore partnerships with educational institutions, NGOs, companies, public agencies, and community organizations where missions and responsibilities align. Contact us at info@nepalonlineschool.com.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,80 0,40 180,10 340,55 520,5 700,45 900,15 1080,50 1260,20 1440,45 1440,80" fill="#EAF2FC"/><polygon points="0,80 0,60 220,30 420,65 640,25 860,60 1080,35 1300,62 1440,40 1440,80" fill="#C8102E" opacity="0.18"/></svg>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>What Would You Like to Build With Us?</h2>
+    <div class="grid2">
+      <div class="card" style="border-top:4px solid var(--himalaya-blue);">
+        <span class="card-icon">📞</span>
+        <h3>Direct Contact</h3>
+        <p><b>Email (primary):</b> <a href="mailto:info@nepalonlineschool.com">info@nepalonlineschool.com</a></p>
+        <p><b>Email (alternate):</b> <a href="mailto:nepalonlineschool@gmail.com">nepalonlineschool@gmail.com</a></p>
+        <p><b>Phone / WhatsApp / Viber / Telegram:</b><br><a href="tel:+9779849595895">+977-9849595895</a></p>
+        <div class="domain-badges" style="margin:14px 0;">
+          <a href="https://nepalonlineschool.org" class="domain-badge" target="_blank">.org</a>
+          <a href="https://nepalonlineschool.com" class="domain-badge" target="_blank">.com</a>
+          <a href="https://nepalonlineschool.academy" class="domain-badge" target="_blank">.academy</a>
+        </div>
+        <h3 style="margin-top:16px;">Join or Volunteer</h3>
+        <div class="btnrow">
+          <a class="btn btn-primary" href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank" style="padding:9px 18px;font-size:.82rem;">Student/Teacher Form</a>
+          <a class="btn btn-outline" href="https://forms.gle/CoYBs6ppzaTkUxKH9" target="_blank" style="padding:9px 18px;font-size:.82rem;">Volunteer Form</a>
+        </div>
+        <h3 style="margin-top:18px;">Follow NOS</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <a href="https://www.facebook.com/NepalOnlineSchool" target="_blank" rel="noopener" style="background:rgba(24,119,242,.12);color:#1877F2;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-decoration:none;">📘 Facebook</a>
+          <a href="https://www.instagram.com/nepalonlineschoolnonprofit" target="_blank" rel="noopener" style="background:rgba(225,48,108,.1);color:#E1306C;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-decoration:none;">📸 Instagram</a>
+          <a href="https://twitter.com/NepalOnlineSch2" target="_blank" rel="noopener" style="background:rgba(29,161,242,.1);color:#1DA1F2;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-decoration:none;">🐦 Twitter</a>
+          <a href="https://t.me/nepalonlineschool" target="_blank" rel="noopener" style="background:rgba(37,161,243,.1);color:#25A1F3;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-decoration:none;">✈️ Telegram</a>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank" rel="noopener" style="background:rgba(255,0,0,.1);color:#FF0000;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-decoration:none;">▶️ Main Channel</a>
+          <a href="https://www.youtube.com/channel/UCIb5jcvwT63b6LmFzhm5Uvg" target="_blank" rel="noopener" style="background:rgba(255,0,0,.1);color:#FF0000;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-decoration:none;">▶️ NOS Academy</a>
+          <a href="https://www.youtube.com/@nepalonlineuniversity1349" target="_blank" rel="noopener" style="background:rgba(255,0,0,.1);color:#FF0000;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-decoration:none;">▶️ Online University</a>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="border-top:4px solid var(--crimson);margin-bottom:16px;">
+          <span class="card-icon">📍</span>
+          <h3>Contact by Topic</h3>
+          <ul class="styled">
+            <li><b>Learner Support</b> — study help, access issues</li>
+            <li><b>Teach / Volunteer</b> — join as an educator or volunteer</li>
+            <li><b>Course Proposal</b> — suggest a new course or subject</li>
+            <li><b>Academic Correction</b> — report a mistake in a lesson</li>
+            <li><b>School / University Partnership</b></li>
+            <li><b>NGO / Foundation Partnership</b></li>
+            <li><b>Technology / Corporate Partnership</b></li>
+            <li><b>Media / Press</b></li>
+            <li><b>Donation / Support</b></li>
+            <li><b>Privacy / Safeguarding</b></li>
+          </ul>
+          <p style="margin-top:10px;">For all enquiries: <a href="mailto:info@nepalonlineschool.com">info@nepalonlineschool.com</a></p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--himalaya-blue);">
+          <span class="card-icon">🛡️</span>
+          <h3>Privacy &amp; Child Safety</h3>
+          <p style="font-size:.88rem;">NOS collects only what is directly submitted through Google Forms, plus standard website analytics. We do not sell or share personal data and do not run advertising. Safeguarding and privacy policies are being formalized in Year 1. To report a child safety concern: <a href="tel:+9779849595895">+977-9849595895</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <!-- Replace with: <img src="images/nos-logo-white.png" style="height:36px;" alt="NOS Logo"> -->
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--mono);color:#fff;font-size:.7rem;">NOS</div>
+          <span style="font-family:var(--display);font-weight:700;font-size:1rem;color:#fff;">Nepal Online School</span>
+        </div>
+        <p style="color:#c9dafb;font-size:.84rem;margin-bottom:6px;">LEARN, EDUCATE &amp; GROW NEPAL<br>नेपालको लागि निःशुल्क गुणस्तरीय शिक्षा अभियान</p>
+        <p style="color:#a9c1e6;font-size:.76rem;">Non-Profit Organization · Kathmandu, Nepal</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/NepalOnlineSchool" target="_blank" rel="noopener" class="social-link">📘</a>
+          <a href="https://www.instagram.com/nepalonlineschoolnonprofit" target="_blank" rel="noopener" class="social-link">📸</a>
+          <a href="https://t.me/nepalonlineschool" target="_blank" rel="noopener" class="social-link">✈️</a>
+          <a href="https://www.youtube.com/channel/UClDw4ijXzb9YxiU5nWinEfQ" target="_blank" rel="noopener" class="social-link">▶️ YT</a>
+        </div>
+        <div style="margin-top:10px;">
+          <a href="https://nepalonlineschool.org" target="_blank" style="color:#c9dafb;font-size:.76rem;font-family:var(--mono);">nepalonlineschool.org</a><br>
+          <a href="https://nepalonlineschool.com" target="_blank" style="color:#c9dafb;font-size:.76rem;font-family:var(--mono);">nepalonlineschool.com</a><br>
+          <a href="https://nepalonlineschool.academy" target="_blank" style="color:#c9dafb;font-size:.76rem;font-family:var(--mono);">nepalonlineschool.academy</a>
+        </div>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <a href="#primary">Primary (Gr 1–6)</a>
+        <a href="#secondary">Secondary (Gr 7–12)</a>
+        <a href="#higher">Higher Education</a>
+        <a href="#it-education">IT &amp; Computer</a>
+        <a href="#exam-prep">Exam Preparation</a>
+        <a href="#language-courses">Languages</a>
+        <a href="#spirituality">Spirituality</a>
+      </div>
+      <div>
+        <h4>Get Involved</h4>
+        <a href="https://forms.gle/CoYBs6ppzaTkUxKH9" target="_blank">Volunteer</a>
+        <a href="https://forms.gle/oitFj5cBaSPqEwYu8" target="_blank">Be a Teacher</a>
+        <a href="#get-involved">Be a Mentor</a>
+        <a href="#partners">Partner With Us</a>
+        <a href="#support">Donate / Support</a>
+        <a href="#about">Our Team</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="#about">About NOS</a>
+        <a href="#impact">Our Impact</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:info@nepalonlineschool.com">Contact Us</a>
+        <a href="mailto:info@nepalonlineschool.com">Report a Bug</a>
+        <a href="#contact">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footbottom">
+      <span>© 2017–2026 Nepal Online School — Nonprofit Learning Platform. All Rights Reserved.</span>
+      <span>Made with ❤️ for every learner in Nepal 🇳🇵</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/9779849595895" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="whatsapp-tooltip">Chat on WhatsApp!</span>
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.832 4.584 2.216 6.346L4.5 28l6.854-1.698A11.942 11.942 0 0016 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm5.227 16.29c-.22.617-1.287 1.18-1.77 1.254-.462.07-1.038.1-1.674-.105-.385-.127-.88-.296-1.51-.58-2.654-1.147-4.39-3.82-4.524-3.997-.135-.177-1.1-1.464-1.1-2.794s.696-1.98.944-2.251c.248-.27.54-.337.72-.337l.52.01c.166.008.39-.063.61.465.22.528.748 1.828.815 1.961.067.134.11.29.022.467-.09.177-.135.286-.27.44-.134.154-.282.344-.4.463-.135.132-.276.274-.118.538.157.264.697 1.15 1.497 1.863.027.025.054.05.08.075.765.683 1.39.915 1.657 1.017.268.103.423.086.58-.052.157-.138.671-.784.85-1.053.178-.27.357-.224.602-.134s1.554.733 1.82.866c.268.133.446.2.513.31.067.11.067.638-.153 1.253z"/>
+  </svg>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+// ── SEARCH DATA ──
+const searchData = [
+  {title:"Grade 1",desc:"Primary school - Class 1",href:"#primary"},
+  {title:"Grade 2",desc:"Primary school - Class 2",href:"#primary"},
+  {title:"Grade 3",desc:"Primary school - Class 3",href:"#primary"},
+  {title:"Grade 4",desc:"Primary school - Class 4",href:"#primary"},
+  {title:"Grade 5",desc:"Primary school - Class 5",href:"#primary"},
+  {title:"Grade 6",desc:"Primary school - Class 6",href:"#primary"},
+  {title:"Grade 7",desc:"Secondary school - Class 7",href:"#secondary"},
+  {title:"Grade 8",desc:"Secondary school - Class 8 + Computer",href:"#secondary"},
+  {title:"Grade 9",desc:"Secondary school - Class 9",href:"#secondary"},
+  {title:"Grade 10 / SEE",desc:"Secondary Education Examination preparation",href:"#secondary"},
+  {title:"Grade 11",desc:"NEB Class 11 preparation",href:"#secondary"},
+  {title:"Grade 12 / NEB",desc:"National Examination Board preparation",href:"#secondary"},
+  {title:"Lok Sewa / PSC Nepal",desc:"Public Service Commission exam preparation",href:"#higher"},
+  {title:"BBS / BBA",desc:"Bachelor of Business Studies / Administration",href:"#higher"},
+  {title:"Nursing",desc:"Nursing entrance and curriculum",href:"#higher"},
+  {title:"BIM",desc:"Bachelor of Information Management",href:"#higher"},
+  {title:"BCA",desc:"Bachelor of Computer Applications",href:"#higher"},
+  {title:"CMAT",desc:"Management entrance exam preparation",href:"#exam-prep"},
+  {title:"PUMAT / KUUMAT",desc:"Pokhara and Kathmandu University entrance",href:"#exam-prep"},
+  {title:"CCNA / Networking",desc:"Cisco networking certification",href:"#it-education"},
+  {title:"Linux",desc:"Linux for IT professionals",href:"#it-education"},
+  {title:"BSc.CSIT",desc:"Computer Science and IT bachelor's support",href:"#it-education"},
+  {title:"IT Career Guidelines",desc:"How to build an IT career in Nepal",href:"#it-education"},
+  {title:"Cybersecurity",desc:"Security+, CySA+, and cloud skills",href:"#it-education"},
+  {title:"English Language",desc:"Reading, writing, speaking",href:"#language-courses"},
+  {title:"Nepali Language",desc:"Grammar and comprehension",href:"#language-courses"},
+  {title:"Vedic Studies",desc:"Traditional Vedic and Sanskrit learning",href:"#spirituality"},
+  {title:"Yoga and Meditation",desc:"Wellness and mindfulness classes",href:"#spirituality"},
+  {title:"Volunteer",desc:"Join NOS as a volunteer",href:"#volunteer"},
+  {title:"Mentor",desc:"Be a mentor for NOS students",href:"#get-involved"},
+  {title:"Teacher Training",desc:"Free training for educators",href:"#programs"},
+  {title:"Rural Outreach",desc:"Program for remote areas",href:"#programs"},
+  {title:"Dropout Student Help",desc:"Support for students who left school",href:"#programs"},
+  {title:"Scholarship",desc:"Mentorship and scholarships",href:"#programs"},
+  {title:"Donate / Support",desc:"Support NOS financially",href:"#support"},
+  {title:"About NOS",desc:"Our mission and story",href:"#about"},
+  {title:"Contact",desc:"Reach out to NOS",href:"#contact"},
+  {title:"Nabin Bhattarai",desc:"Founder & CEO of NOS",href:"#about"},
+  {title:"YouTube Channels",desc:"Watch free lessons",href:"#courses"},
+  {title:"Share Books & Notes",desc:"Contribute study materials",href:"#programs"},
+  {title:"Art Music Culture",desc:"Creative content on Nepali arts",href:"#programs"},
+  {title:"Partners",desc:"Become a partner organization",href:"#partners"},
+  {title:"FAQ",desc:"Frequently asked questions",href:"#faq"},
+  {title:"Privacy Policy",desc:"How NOS handles your data",href:"#contact"},
+  {title:"Report Bug",desc:"Report an error in a lesson",href:"#contact"},
+];
+
+function doSearch(){
+  const q = document.getElementById('siteSearch').value.trim().toLowerCase();
+  const box = document.getElementById('search-results');
+  if(!q){box.innerHTML='';box.classList.remove('active');return;}
+  const hits = searchData.filter(d=>d.title.toLowerCase().includes(q)||d.desc.toLowerCase().includes(q)).slice(0,8);
+  if(!hits.length){
+    box.innerHTML='<p style="color:rgba(255,255,255,.75);margin:0;">No results found. Try "SEE", "CCNA", "Lok Sewa", or "volunteer".</p>';
+    box.classList.add('active');return;
+  }
+  box.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;">'+hits.map(h=>`<a href="${h.href}" style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;" onclick="document.getElementById('search-results').classList.remove('active')"><div>${h.title}</div><div style="font-weight:400;font-size:.72rem;opacity:.8;">${h.desc}</div></a>`).join('')+'</div>';
+  box.classList.add('active');
+}
+document.getElementById('siteSearch').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+document.getElementById('siteSearch').addEventListener('input',()=>{if(!document.getElementById('siteSearch').value){document.getElementById('search-results').classList.remove('active');}});
+
+// ── MOBILE MENU ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click',()=>{
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded',open);
+});
+function closeMobile(){mobileMenu.classList.remove('open');hamburger.setAttribute('aria-expanded','false');}
+document.addEventListener('click',e=>{if(!hamburger.contains(e.target)&&!mobileMenu.contains(e.target))closeMobile();});
+
+// ── DARK MODE ──
+const themeBtn = document.getElementById('themeToggle');
+function setTheme(dark){
+  document.documentElement.setAttribute('data-theme',dark?'dark':'');
+  themeBtn.textContent = dark ? '☀️ Light' : '🌙 Dark';
+  try{localStorage.setItem('nos-theme',dark?'dark':'light');}catch(e){}
+}
+try{
+  const saved = localStorage.getItem('nos-theme');
+  if(saved==='dark'||((!saved)&&window.matchMedia('(prefers-color-scheme:dark)').matches))setTheme(true);
+}catch(e){}
+themeBtn.addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?false:true));
+
+// ── ANIMATED COUNTERS ──
+let countersRun = false;
+function animateCounters(){
+  if(countersRun)return;countersRun=true;
+  document.querySelectorAll('.counter').forEach(el=>{
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix||'';
+    const duration = 1800;
+    const startTime = performance.now();
+    function update(now){
+      const elapsed = now-startTime;
+      const progress = Math.min(elapsed/duration,1);
+      const eased = 1-Math.pow(1-progress,3);
+      const value = Math.floor(eased*target);
+      el.textContent = (value>=1000?value.toLocaleString():value)+suffix;
+      if(progress<1)requestAnimationFrame(update);
+      else el.textContent=(target>=1000?target.toLocaleString():target)+suffix;
+    }
+    requestAnimationFrame(update);
+  });
+}
+const counterObserver = new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting))animateCounters();
+},{threshold:.2});
+const firstCounter = document.querySelector('.counter');
+if(firstCounter)counterObserver.observe(firstCounter);
+
+// ── TESTIMONIAL SLIDER ──
+let tSlide = 0;
+function slideTestimonial(dir){
+  const track = document.getElementById('testimonialTrack');
+  const cards = track.querySelectorAll('.testimonial-card');
+  const visible = window.innerWidth<=760?1:3;
+  const max = cards.length-visible;
+  tSlide = Math.max(0,Math.min(tSlide+dir,max));
+  const w = cards[0].offsetWidth+20;
+  track.style.transform=`translateX(-${tSlide*w}px)`;
+}
+
+// ── FAQ ──
+function toggleFaq(el){
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// ── SCROLL PROGRESS + BACK TO TOP ──
+const progressBar = document.getElementById('progressBar');
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  progressBar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  backTop.classList.toggle('visible',h.scrollTop>400);
+},{ passive:true });
+</script>
+</body>
+</html>
