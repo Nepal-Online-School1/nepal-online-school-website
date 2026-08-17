@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nepal-online-school1.github.io/nepal-online-school-website/sitemap.xml

@@ -1,0 +1,11 @@
+{
+  "name": "Nepal Online School",
+  "short_name": "NOS",
+  "description": "Free, Nepal-focused open learning from school to lifelong skills.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#0b2e59",
+  "icons": [{"src":"assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
