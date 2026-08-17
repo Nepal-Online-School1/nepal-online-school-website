@@ -23,6 +23,7 @@ if (!/window\.NOS_COURSES\s*=\s*\[/.test(courses)) errors.push("Course dataset i
 const courseCount = (courses.match(/\{id:/g) || []).length;
 if (courseCount < 25) errors.push(`Expected at least 25 pathways, found ${courseCount}`);
 if (!/const quiz = \[/.test(js)) errors.push("Quiz data is missing");
+if (/classList\.add\([^\n]*:\s*""/.test(js)) errors.push("Quiz may add an empty DOM token");
 if (!html.includes("Nepal Online University") || !html.includes("not an accredited university")) errors.push("Accreditation boundary is missing");
 if (!html.includes("parichya-exam-nepal")) errors.push("Exam Nepal handoff is missing");
 if (/biggest|largest|only digital library/i.test(html)) errors.push("Unverified superlative found");

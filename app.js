@@ -127,7 +127,10 @@
       state.checked = true;
       const correct = state.selected === item.answer;
       if (correct) state.quizScore += 1;
-      $$(".quiz-option", quizContent).forEach((option,index) => option.classList.add(index === item.answer ? "correct" : index === state.selected ? "wrong" : ""));
+      $$(".quiz-option", quizContent).forEach((option,index) => {
+        if (index === item.answer) option.classList.add("correct");
+        else if (index === state.selected) option.classList.add("wrong");
+      });
       $$("input", quizContent).forEach(input => { input.disabled = true; });
       quizFeedback.textContent = `${correct ? "Correct. " : "Not quite. "}${item.why}`;
       quizFeedback.className = `quiz-feedback ${correct ? "success" : "error"}`;
