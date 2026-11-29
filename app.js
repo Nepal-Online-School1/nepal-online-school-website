@@ -68,12 +68,75 @@
   $$("[data-query]").forEach(button => button.addEventListener("click", () => runSearch(button.dataset.query)));
   $$("[data-filter-link]").forEach(link => link.addEventListener("click", () => { levelFilter.value = link.dataset.filterLink; renderCourses(); }));
 
+
+  /* ---------- Video library (all playlists) ---------- */
+  const playlists = Array.isArray(window.NOS_PLAYLISTS) ? window.NOS_PLAYLISTS : [];
+  const CHANNELS = {
+    n: { name: "Nepal Online School", tab: "https://www.youtube.com/@nepalonlineschoolnonprofit/playlists" },
+    a: { name: "NOS Academy (Loksewa)", tab: "https://www.youtube.com/@LoksewaBestPreparation/playlists" },
+    u: { name: "Nepal Online University", tab: "https://www.youtube.com/@nepalonlineuniversity1349/playlists" }
+  };
+  const libGrid = $("#libGrid");
+  const lib = { shown: 24, step: 24 };
+  const esc = text => String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const fmt = number => number.toLocaleString("en-US");
+  const unique = key => [...new Set(playlists.map(item => item[key]))];
+
+  function fillSelect(select, allLabel, values, labelOf = value => value) {
+    const current = select.value;
+    select.innerHTML = `<option value="">${allLabel}</option>` + values.map(value => `<option value="${esc(value)}">${esc(labelOf(value))}</option>`).join("");
+    if ([...select.options].some(option => option.value === current)) select.value = current;
+  }
+  function setupLibrary() {
+    if (!libGrid) return;
+    const np = state.language === "np";
+    fillSelect($("#libGroup"), np ? "सबै कक्षा / समूह" : "All classes / groups", [...new Set(playlists.map(item => item.g))]);
+    fillSelect($("#libSubject"), np ? "सबै विषय" : "All subjects", unique("s").sort());
+    fillSelect($("#libChannel"), np ? "सबै च्यानल" : "All channels", Object.keys(CHANNELS), key => CHANNELS[key].name);
+    const totalVideos = playlists.reduce((sum, item) => sum + item.v, 0);
+    $("#libraryStats").innerHTML = [
+      [fmt(playlists.length), np ? "playlist" : "playlists"],
+      [fmt(totalVideos), np ? "भिडियो" : "videos"],
+      [unique("g").length, np ? "कक्षा / समूह" : "class groups"],
+      [Object.keys(CHANNELS).length, np ? "च्यानल" : "channels"]
+    ].map(([value, label]) => `<div><b>${value}</b><span>${label}</span></div>`).join("");
+    renderLibrary(true);
+  }
+  function renderLibrary(reset) {
+    if (!libGrid) return;
+    if (reset) lib.shown = lib.step;
+    const np = state.language === "np";
+    const query = $("#libQuery").value.trim().toLowerCase();
+    const group = $("#libGroup").value, subject = $("#libSubject").value, channel = $("#libChannel").value;
+    const found = playlists.filter(item =>
+      (!group || item.g === group) && (!subject || item.s === subject) && (!channel || item.c === channel) &&
+      (!query || `${item.t} ${item.s} ${item.g} ${CHANNELS[item.c].name}`.toLowerCase().includes(query)));
+    libGrid.innerHTML = found.slice(0, lib.shown).map(item => {
+      const direct = Boolean(item.l);
+      const href = direct ? `https://www.youtube.com/playlist?list=${encodeURIComponent(item.l)}` : CHANNELS[item.c].tab;
+      const label = direct ? (np ? "▶ Playlist हेर्नुहोस्" : "▶ Watch playlist") : (np ? "च्यानलमा खोज्नुहोस् ↗" : "Find on channel ↗");
+      return `<article class="pl-card"><p class="pl-group">${esc(item.g)}</p><h3>${esc(item.t)}</h3>
+        <p class="pl-meta"><span>${esc(item.s)}</span><span>${fmt(item.v)} ${np ? "भिडियो" : item.v === 1 ? "video" : "videos"}</span></p>
+        <p class="pl-channel">${esc(CHANNELS[item.c].name)}</p>
+        <a class="course-link" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>
+        ${direct ? "" : `<p class="pl-note">${np ? "यो playlist को सिधा लिङ्क छैन; च्यानलको Playlists ट्याबमा शीर्षक खोज्नुहोस्।" : "No direct link yet — open the channel's Playlists tab and look for this title."}</p>`}</article>`;
+    }).join("");
+    $("#libCount").textContent = np ? `${fmt(found.length)} मध्ये ${fmt(Math.min(lib.shown, found.length))} playlist देखाइँदै` : `Showing ${fmt(Math.min(lib.shown, found.length))} of ${fmt(found.length)} playlists`;
+    $("#libEmpty").hidden = found.length !== 0;
+    $("#libMore").hidden = lib.shown >= found.length;
+  }
+  ["#libQuery", "#libGroup", "#libSubject", "#libChannel"].forEach(selector => $(selector)?.addEventListener(selector === "#libQuery" ? "input" : "change", () => renderLibrary(true)));
+  $("#libraryForm")?.addEventListener("submit", event => event.preventDefault());
+  $("#libClear")?.addEventListener("click", () => { $("#libQuery").value = ""; ["#libGroup", "#libSubject", "#libChannel"].forEach(id => { $(id).value = ""; }); renderLibrary(true); });
+  $("#libMore")?.addEventListener("click", () => { lib.shown += lib.step; renderLibrary(false); });
+
   function applyLanguage() {
     document.documentElement.lang = state.language === "np" ? "ne" : "en";
     $$(`[data-${state.language}]`).forEach(node => { node.textContent = node.dataset[state.language]; });
     $$(`[data-placeholder-${state.language}]`).forEach(node => { node.placeholder = node.dataset[`placeholder${state.language === "en" ? "En" : "Np"}`]; });
     $("#languageToggle").textContent = state.language === "en" ? "नेपाली" : "English";
     renderCourses();
+    setupLibrary();
   }
   $("#languageToggle")?.addEventListener("click", () => {
     state.language = state.language === "en" ? "np" : "en";

@@ -17,7 +17,10 @@ Live site: https://nepal-online-school1.github.io/nepal-online-school-website/
 - Searchable, filterable catalog with 28 launch pathways
 - ECED–Grade 12, higher education, exam, TVET, IT, language and teacher learning
 - Direct search into the Nepal Online School video library
+- Video library: all 490 public playlists (29,565 videos) from the three channels, searchable and filterable by class, subject and channel (`data/playlists.js`, exported 28 Nov 2026; 39 entries have no direct link and open the channel Playlists tab)
 - Five-question micro-assessment with instant feedback and local progress
+- Founder section (#founder) summarising Nabin Bhattarai's role, experience, education and certifications, with a link to his full profile
+- Story, mission/vision/goals and FAQ sections (English), with photos from the NOS media library
 - Privacy, safeguarding, terms/content-policy and correction routes
 - Responsive, keyboard-friendly, reduced-motion aware interface
 - Lightweight installable web app shell and offline cache
