@@ -1,8 +1,10 @@
-const CACHE = "nos-shell-v5";
-const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./data/courses.js", "./data/playlists.js", "./assets/favicon.svg", "./privacy.html", "./safeguarding.html", "./terms.html"];
-self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())));
-self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request).then(response => { const copy = response.clone(); caches.open(CACHE).then(cache => cache.put(event.request, copy)); return response; }).catch(() => caches.match(event.request).then(found => found || caches.match("./index.html"))));
-});
+// Retired: the redesigned site does not use an offline cache.
+// This worker removes caches left by the previous version and unregisters itself.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", event => event.waitUntil(
+  caches.keys()
+    .then(keys => Promise.all(keys.map(key => caches.delete(key))))
+    .then(() => self.registration.unregister())
+    .then(() => self.clients.matchAll())
+    .then(clients => clients.forEach(client => client.navigate(client.url)))
+));

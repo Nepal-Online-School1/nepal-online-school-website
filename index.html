@@ -1,163 +1,315 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b2e59">
-  <meta name="description" content="Nepal Online School is a nonprofit learning home for school, college, exam, technical, vocational, language and lifelong learning in Nepal.">
-  <meta property="og:title" content="Nepal Online School — Learn without limits">
-  <meta property="og:description" content="Free, Nepal-focused learning from school subjects to practical skills, one searchable learning home.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://nepal-online-school1.github.io/nepal-online-school-website/">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <title>Nepal Online School — Free learning for everyone</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2e59">
+<title>Nepal Online School — Free quality education for every Nepali student</title>
+<meta name="description" content="Nepal Online School is a non-profit offering free video lessons for Nepali learners: Class 1–12, SEE and NEB, college, Loksewa, banking and IT. 630,000+ learners on YouTube.">
+<meta property="og:title" content="Nepal Online School — Education For All">
+<meta property="og:description" content="Free lessons, exam preparation and skills for every Nepali learner. A non-profit organization.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero-classroom.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Nepal Online School","slogan":"Education For All","email":"info@nepalonlineschool.com","telephone":"+977-9849595895","logo":"assets/logo.png","founder":{"@type":"Person","name":"Nabin Bhattarai Nilakantha"}}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to learning</a>
-  <div class="utility" role="note">
-    <div class="shell utility-inner">
-      <span data-en="100% free learning • Nepali context • Learn on any device" data-np="१००% निःशुल्क सिकाइ • नेपाली सन्दर्भ • जुनसुकै उपकरणमा सिक्नुहोस्">100% free learning • Nepali context • Learn on any device</span>
-      <a href="#join" data-en="Teach or volunteer" data-np="पढाउनुहोस् वा स्वयंसेवा गर्नुहोस्">Teach or volunteer</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar"><div class="wrap">
+  <span data-ne="गैरनाफामूलक संस्था — सबैका लागि शिक्षा">Non-profit organization — Education For All</span>
+  <a href="mailto:info@nepalonlineschool.com">info@nepalonlineschool.com</a>
+</div></div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Nepal Online School home">
+      <img src="assets/logo.png" alt="Nepal Online School non-profit seal" width="54" height="54">
+      <span><b>Nepal Online School</b><small data-ne="सबैका लागि शिक्षा">Education For All</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#levels-sec" data-ne="सिक्नुहोस्">Learn</a>
+      <a href="#library" data-ne="कोर्स">Courses</a>
+      <a href="#story" data-ne="हाम्रो कथा">Our story</a>
+      <a href="#mission" data-ne="लक्ष्य">Mission</a>
+      <a href="#founder" data-ne="संस्थापक">Founder</a>
+      <a href="#faq">FAQ</a>
+      <a href="#involve" data-ne="सहभागी हुनुहोस्">Get involved</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">नेपाली</button>
+      <a class="btn btn-primary" href="#library" data-ne="निःशुल्क सिकाइ सुरु गर्नुहोस्">Start learning free</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </div>
+</header>
 
-  <header class="site-header" id="top">
-    <div class="shell nav-wrap">
-      <a class="brand" href="#top" aria-label="Nepal Online School home">
-        <img src="assets/favicon.svg" width="48" height="48" alt="">
-        <span><b>Nepal Online School</b><small>Free learning • खुला शिक्षा</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span><span class="sr-only">Open menu</span></button>
-      <nav id="siteNav" class="site-nav" aria-label="Primary navigation">
-        <a href="#learn" data-en="Learn" data-np="सिक्नुहोस्">Learn</a>
-        <a href="#ecosystem" data-en="Ecosystem" data-np="शैक्षिक प्रणाली">Ecosystem</a>
-        <a href="#library" data-en="Video library" data-np="भिडियो पुस्तकालय">Video library</a>
-        <a href="#practice" data-en="Practice" data-np="अभ्यास">Practice</a>
-        <a href="#story" data-en="Our story" data-np="हाम्रो कथा">Our story</a><a href="#about" data-en="About" data-np="हाम्रो बारेमा">About</a>
-        <a href="#join" data-en="Get involved" data-np="सहभागी हुनुहोस्">Get involved</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="languageToggle" class="icon-button" type="button" aria-label="Switch language">नेपाली</button>
-        <button id="themeToggle" class="icon-button theme-button" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span></button>
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" data-ne="नेपालको खुला सिकाइ घर">Nepal's open learning home</span>
+        <h1 data-ne="तपाईंको सपनाले <em>मौका</em> पाउनुपर्छ">Your dream deserves a <em>chance</em></h1>
+        <p class="lead" data-ne="नेपालका हरेक विद्यार्थीले सिक्ने मौका पाउनुपर्छ। निःशुल्क भिडियो पाठ, परीक्षा तयारी र सीप — फोनमै।">Every student in Nepal deserves the chance to learn. Free video lessons, exam preparation and skills for school, college and beyond — on any phone.</p>
+        <form class="search" id="heroSearch" role="search">
+          <input id="heroq" type="search" placeholder="What do you want to learn?" data-ne-ph="तपाईं के सिक्न चाहनुहुन्छ?" aria-label="Search courses">
+          <button type="submit" data-ne="खोज्नुहोस्">Search</button>
+        </form>
+        <div class="tags">
+          <button class="tag" type="button" data-q="SEE">SEE</button>
+          <button class="tag" type="button" data-q="Math">Math</button>
+          <button class="tag" type="button" data-q="English">English</button>
+          <button class="tag" type="button" data-q="Loksewa">Loksewa</button>
+          <button class="tag" type="button" data-q="Computer">Computer</button>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#library" data-ne="निःशुल्क सिकाइ सुरु गर्नुहोस्">Start learning free</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/results?search_query=Nepal+Online+School" target="_blank" rel="noopener" data-ne="▶ यूट्युबमा हेर्नुहोस्">▶ Watch on YouTube</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img class="main" src="assets/hero-classroom.jpg" alt="Nepali students learning together from a laptop and tablets in a village classroom" width="1376" height="768" fetchpriority="high">
+        <div class="float f2"><img src="assets/logo.png" alt="" aria-hidden="true"><div><b>100% Free</b><span data-ne="सबैका लागि" >for every learner</span></div></div>
+        <div class="float f1"><div><b>630,000+</b><span data-ne="यूट्युबमा सिक्नेहरू">learners on YouTube</span></div></div>
       </div>
     </div>
-  </header>
+    <div class="stats">
+      <div class="stat"><b>630,000+</b><span data-ne="यूट्युबमा सिक्नेहरू">learners follow on YouTube</span></div>
+      <div class="stat"><b id="statVideos">27,769</b><span data-ne="निःशुल्क भिडियो">free videos</span></div>
+      <div class="stat"><b id="statCourses">451</b><span data-ne="कोर्स र प्लेलिस्ट">courses and playlists</span></div>
+      <div class="stat"><b>Free</b><span data-ne="विद्यार्थी र शिक्षक दुवैलाई">for learners and teachers</span></div>
+    </div>
+  </div>
+</section>
 
-  <main id="main">
-    <section class="hero">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow" data-en="NEPAL'S OPEN LEARNING HOME" data-np="नेपालको खुला सिकाइ घर">NEPAL'S OPEN LEARNING HOME</p>
-          <h1 data-en="Learn without limits. Grow without leaving anyone behind." data-np="सीमाविना सिक्नुहोस्। कसैलाई पछाडि नछोडी अघि बढ्नुहोस्।">Learn without limits. Grow without leaving anyone behind.</h1>
-          <p class="hero-lede" data-en="Find school and college subjects, exam preparation, technical and vocational skills, languages, technology and lifelong learning — free and organized for Nepal." data-np="विद्यालय र कलेजका विषय, परीक्षा तयारी, प्राविधिक तथा व्यावसायिक सीप, भाषा, प्रविधि र जीवनपर्यन्त सिकाइ — नेपालका लागि निःशुल्क र व्यवस्थित रूपमा खोज्नुहोस्।">Find school and college subjects, exam preparation, technical and vocational skills, languages, technology and lifelong learning — free and organized for Nepal.</p>
-          <form class="hero-search" id="heroSearch" role="search">
-            <label class="sr-only" for="heroQuery">Search courses and lessons</label>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-            <input id="heroQuery" autocomplete="off" placeholder="What do you want to learn?" data-placeholder-en="What do you want to learn?" data-placeholder-np="तपाईं के सिक्न चाहनुहुन्छ?">
-            <button type="submit" data-en="Search" data-np="खोज्नुहोस्">Search</button>
-          </form>
-          <div class="quick-search" aria-label="Popular searches">
-            <button type="button" data-query="SEE">SEE</button><button type="button" data-query="Grade 10 Math">Grade 10 Math</button><button type="button" data-query="English">English</button><button type="button" data-query="Lok Sewa">Lok Sewa</button><button type="button" data-query="Computer">Computer</button>
-          </div>
-          <div class="hero-actions"><a class="button primary" href="#learn" data-en="Start learning free" data-np="निःशुल्क सिक्न सुरु गर्नुहोस्">Start learning free</a><a class="button secondary" href="#channels" data-en="Open video library" data-np="भिडियो पुस्तकालय खोल्नुहोस्">Open video library</a></div>
-        </div>
-        <div class="hero-visual" aria-label="Learning pathway illustration">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="mountain-card"><span class="sun"></span><svg viewBox="0 0 520 280" role="img" aria-label="Himalayan landscape with a learning path"><path class="peak-back" d="M0 232 105 98l58 77L254 48l105 135 54-72 107 121v48H0Z"/><path class="peak-front" d="M0 249 128 151l67 62 85-95 93 93 60-42 87 80v31H0Z"/><path class="snow" d="m105 98 28 37 30 40-26-16-17 8-21-17-22 18Zm149-50 36 46 30 39-29-15-29 14-24-22-32 17Z"/><path class="learning-path" d="M60 254c61-14 70-41 131-50 69-10 95 30 157 8 45-16 62-48 98-71"/><circle class="path-dot" cx="60" cy="254" r="8"/><circle class="path-dot" cx="191" cy="204" r="8"/><circle class="path-dot" cx="348" cy="212" r="8"/><circle class="path-dot" cx="446" cy="141" r="10"/></svg><div class="floating-note note-a"><b>School → skills</b><span>One connected journey</span></div><div class="floating-note note-b"><b>Learn • Practice • Grow</b><span>आफ्नै गतिमा सिक्नुहोस्</span></div></div>
-        </div>
-      </div>
-      <div class="shell trust-strip" aria-label="Platform commitments"><span><b>Free</b><small>No fee to browse</small></span><span><b>All levels</b><small>ECED to lifelong learning</small></span><span><b>Low-data ready</b><small>Lightweight by design</small></span><span><b>Community-powered</b><small>Educators and volunteers</small></span></div>
-    </section>
+<!-- LEVELS -->
+<section class="sec" id="levels-sec">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow" data-ne="सिक्नुहोस्">Learn</span>
+      <h2 data-ne="हरेक तह। हरेक अर्को कदम।">Every level. Every next step.</h2>
+      <p class="lead" style="margin-inline:auto" data-ne="एउटा विषय छान्नुहोस्। एउटा पाठ हेर्नुहोस्। आफ्नो भविष्यतर्फ अर्को कदम चाल्नुहोस्।">Choose a subject. Watch one lesson. Take the next step toward the future you want.</p>
+    </div>
+    <div class="levels" id="levels"></div>
+  </div>
+</section>
 
-    <section class="section ecosystem" id="ecosystem"><div class="shell">
-      <div class="section-heading centered"><p class="eyebrow" data-en="ONE MISSION • THREE PATHWAYS" data-np="एउटै उद्देश्य • तीनवटा मार्ग">ONE MISSION • THREE PATHWAYS</p><h2 data-en="Start where you are. Keep moving forward." data-np="जहाँ हुनुहुन्छ, त्यहीँबाट सुरु गर्नुहोस्। अघि बढिरहनुहोस्।">Start where you are. Keep moving forward.</h2><p data-en="The ecosystem keeps free public learning, structured skills and future higher-learning ambitions clearly separated — but easy to navigate." data-np="यस प्रणालीले निःशुल्क सार्वजनिक सिकाइ, संरचित सीप र भविष्यको उच्च शिक्षाको दृष्टिलाई स्पष्ट रूपमा अलग राख्दै सहज रूपमा जोड्छ।">The ecosystem keeps free public learning, structured skills and future higher-learning ambitions clearly separated — but easy to navigate.</p></div>
-      <div class="path-grid">
-        <article class="path-card current"><span class="path-no">01</span><div class="path-icon">पु</div><h3>Nepal Online School</h3><p data-en="The nonprofit open-learning foundation: videos, school and college support, exams, languages and public learning resources." data-np="नन-प्रफिट खुला सिकाइको आधार: भिडियो, विद्यालय र कलेज सहयोग, परीक्षा, भाषा र सार्वजनिक सिकाइ स्रोत।">The nonprofit open-learning foundation: videos, school and college support, exams, languages and public learning resources.</p><a href="#learn" data-en="Explore free learning" data-np="निःशुल्क सिकाइ हेर्नुहोस्">Explore free learning →</a></article>
-        <article class="path-card"><span class="path-no">02</span><div class="path-icon">सी</div><h3>NOS Academy</h3><p data-en="Structured practical pathways with projects, practice and certificates of completion where requirements are met." data-np="परियोजना, अभ्यास र मापदण्ड पूरा भएपछि completion certificate सहितका संरचित व्यावहारिक मार्ग।">Structured practical pathways with projects, practice and certificates of completion where requirements are met.</p><a href="#learn" data-filter-link="skills" data-en="Explore skills" data-np="सीप हेर्नुहोस्">Explore skills →</a></article>
-        <article class="path-card future"><span class="path-no">03</span><div class="path-icon">दृ</div><h3>Nepal Online University</h3><p data-en="A long-term vision for accessible higher learning, research and partnership — not an accredited university unless formally approved." data-np="पहुँचयोग्य उच्च शिक्षा, अनुसन्धान र साझेदारीको दीर्घकालीन दृष्टि — औपचारिक स्वीकृति नभएसम्म मान्यताप्राप्त विश्वविद्यालय होइन।">A long-term vision for accessible higher learning, research and partnership — not an accredited university unless formally approved.</p><a href="#roadmap" data-en="Read the vision" data-np="दृष्टि पढ्नुहोस्">Read the vision →</a></article>
-      </div>
-    </div></section>
+<!-- LIBRARY -->
+<section class="sec alt" id="library">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-ne="भिडियो पुस्तकालय">Course library</span>
+      <h2 data-ne="सबै कोर्स, एकै ठाउँमा">Every course, in one place</h2>
+      <p class="lead" data-ne="हरेक प्लेलिस्ट यूट्युबमा निःशुल्क कोर्स हो। कक्षा, विषय वा कोर्सको नामले खोज्नुहोस्।">Every playlist is a free course on YouTube. Search by class, subject or course name, then watch the playlist.</p>
+    </div>
+    <div class="lib-tools">
+      <div class="lib-search"><input id="libq" type="search" placeholder="Search class, subject or course" data-ne-ph="कक्षा, विषय वा कोर्स खोज्नुहोस्" aria-label="Search the course library"></div>
+      <nav class="chips" id="chips" aria-label="Jump to a class"></nav>
+    </div>
+    <div class="lib-meta"><span id="libmeta" aria-live="polite"></span></div>
+  </div>
+</section>
 
-    <section class="section learning-section" id="learn"><div class="shell">
-      <div class="section-heading split"><div><p class="eyebrow" data-en="LEARNING EXPLORER" data-np="सिकाइ खोजकर्ता">LEARNING EXPLORER</p><h2 data-en="Every level. Every next step." data-np="हरेक तह। हरेक अर्को कदम।">Every level. Every next step.</h2></div><p data-en="This launch catalog organizes the pathways; verified playlists and lesson metadata can be added continuously." data-np="यो प्रारम्भिक सूचीले सिकाइ मार्ग व्यवस्थित गर्छ; प्रमाणित playlist र lesson metadata निरन्तर थप्न सकिन्छ।">This launch catalog organizes the pathways; verified playlists and lesson metadata can be added continuously.</p></div>
-      <div class="explorer"><aside class="filters" aria-label="Course filters"><div class="filter-head"><b data-en="Find your path" data-np="आफ्नो मार्ग खोज्नुहोस्">Find your path</b><button id="clearFilters" type="button">Clear</button></div><label for="catalogSearch" data-en="Search" data-np="खोज्नुहोस्">Search</label><input id="catalogSearch" type="search" placeholder="Subject, class, exam or skill"><label for="levelFilter" data-en="Level" data-np="तह">Level</label><select id="levelFilter"><option value="all">All levels</option><option value="school">School (ECED–12)</option><option value="higher">College & higher</option><option value="exam">Exam preparation</option><option value="skills">Technical & vocational</option><option value="language">Languages</option><option value="teacher">Teachers & lifelong</option></select><label for="subjectFilter" data-en="Subject area" data-np="विषय क्षेत्र">Subject area</label><select id="subjectFilter"><option value="all">All subjects</option><option value="stem">Math & science</option><option value="humanities">Languages & humanities</option><option value="business">Business & management</option><option value="technology">Technology & IT</option><option value="tvet">TVET & trades</option><option value="health">Health & wellbeing</option><option value="exam">Exam preparation</option></select><div class="filter-tip"><span aria-hidden="true">i</span><p><b>Playlist quality rule</b><br>Each mapped course should show source, curriculum/version, language, review status and update date.</p></div></aside>
-        <div class="catalog-area"><div class="catalog-toolbar"><p id="resultCount" aria-live="polite">Showing learning pathways</p><div class="view-toggle" aria-label="Catalog view"><button type="button" class="active" data-view="grid" aria-label="Grid view">▦</button><button type="button" data-view="list" aria-label="List view">☷</button></div></div><div id="courseGrid" class="course-grid"></div><div id="emptyState" class="empty-state" hidden><b data-en="No exact match yet." data-np="ठ्याक्कै मिल्ने सामग्री भेटिएन।">No exact match yet.</b><p data-en="Try a broader level, subject, exam name or skill." data-np="अलि फराकिलो तह, विषय, परीक्षा वा सीप खोज्नुहोस्।">Try a broader level, subject, exam name or skill.</p><button type="button" class="button secondary" id="emptyReset">Reset filters</button></div></div>
-      </div>
-    </div></section>
+<div id="groups"></div>
 
-    <section class="section library-section" id="library"><div class="shell">
-      <div class="section-heading split"><div><p class="eyebrow" data-en="VIDEO LIBRARY" data-np="भिडियो पुस्तकालय">VIDEO LIBRARY</p><h2 data-en="Every playlist, in one place." data-np="सबै playlist, एकै ठाउँमा।">Every playlist, in one place.</h2></div><p data-en="Browse the public playlists of our three channels by class, subject and channel. Video counts come from the playlist export dated 28 Nov 2026 and change as lessons are added." data-np="हाम्रा तीन च्यानलका सार्वजनिक playlist कक्षा, विषय र च्यानल अनुसार हेर्नुहोस्। भिडियो संख्या २०२६ नोभेम्बर २८ को playlist सूचीबाट हो र नयाँ पाठ थपिँदै जाँदा परिवर्तन हुन्छ।">Browse the public playlists of our three channels by class, subject and channel. Video counts come from the playlist export dated 28 Nov 2026 and change as lessons are added.</p></div>
-      <img class="library-banner" src="assets/live-classes-banner.jpg" width="1200" height="667" loading="lazy" alt="Nepal Online School — Nepal's Learning Won't Stop — free access to all live classes and content"><div class="library-stats" id="libraryStats" aria-live="polite"></div>
-      <form class="library-controls" id="libraryForm" role="search" aria-label="Video library filters">
-        <div><label for="libQuery" data-en="Search playlists" data-np="Playlist खोज्नुहोस्">Search playlists</label><input id="libQuery" type="search" placeholder="Class 10, Physics, Loksewa, English…" autocomplete="off"></div>
-        <div><label for="libGroup" data-en="Class / group" data-np="कक्षा / समूह">Class / group</label><select id="libGroup"></select></div>
-        <div><label for="libSubject" data-en="Subject" data-np="विषय">Subject</label><select id="libSubject"></select></div>
-        <div><label for="libChannel" data-en="Channel" data-np="च्यानल">Channel</label><select id="libChannel"></select></div>
-        <button type="button" id="libClear" class="button secondary" data-en="Clear" data-np="खाली गर्नुहोस्">Clear</button>
-      </form>
-      <p class="library-count" id="libCount" role="status" aria-live="polite"></p>
-      <div id="libGrid" class="library-grid"></div>
-      <div id="libEmpty" class="empty-state" hidden><b data-en="No playlist found." data-np="कुनै playlist भेटिएन।">No playlist found.</b><p data-en="Try fewer words or clear the filters." data-np="कम शब्द प्रयोग गर्नुहोस् वा फिल्टर खाली गर्नुहोस्।">Try fewer words or clear the filters.</p></div>
-      <div class="library-more"><button type="button" class="button primary" id="libMore" hidden data-en="Show more playlists" data-np="थप playlist देखाउनुहोस्">Show more playlists</button></div>
-    </div></section>
-    <section class="section channels" id="channels"><div class="shell">
-      <div class="section-heading centered light"><p class="eyebrow">WATCH • PRACTICE • CONTINUE</p><h2 data-en="Three channels. One learning community." data-np="तीन च्यानल। एउटै सिकाइ समुदाय।">Three channels. One learning community.</h2><p data-en="Use channel search to reach the existing video library now. The next content phase maps verified playlists into course and unit pages." data-np="अहिले विद्यमान भिडियो पुस्तकालयमा पुग्न channel search प्रयोग गर्नुहोस्। अर्को चरणमा प्रमाणित playlist लाई course र unit page मा मिलाइनेछ।">Use channel search to reach the existing video library now. The next content phase maps verified playlists into course and unit pages.</p></div>
-      <div class="channel-grid"><article class="channel-card main-channel"><span class="channel-label">PUBLIC LEARNING</span><div class="play-mark">▶</div><h3>Nepal Online School<br>Nonprofit Project</h3><p data-en="School, exam, university-support, language and public learning videos." data-np="विद्यालय, परीक्षा, उच्च शिक्षा सहयोग, भाषा र सार्वजनिक सिकाइ भिडियो।">School, exam, university-support, language and public learning videos.</p><a class="button light-button" href="https://www.youtube.com/@nepalonlineschoolnonprofit" target="_blank" rel="noopener noreferrer">Open main channel ↗</a></article><article class="channel-card"><span class="channel-label">STRUCTURED SKILLS</span><div class="play-mark">▶</div><h3>NOS Academy</h3><p data-en="Career, technology, professional and practical learning pathways." data-np="करियर, प्रविधि, व्यावसायिक र व्यावहारिक सिकाइ मार्ग।">Career, technology, professional and practical learning pathways.</p><a class="button light-button" href="https://www.youtube.com/channel/UCIb5jcvwT63b6LmFzhm5Uvg" target="_blank" rel="noopener noreferrer">Open Academy ↗</a></article><article class="channel-card future-channel"><span class="channel-label">LONG-TERM VISION</span><div class="play-mark">▶</div><h3>Nepal Online University</h3><p data-en="Higher-learning content and a responsible future collaboration space." data-np="उच्च शिक्षाको सामग्री र जिम्मेवार भविष्यको सहकार्य स्थल।">Higher-learning content and a responsible future collaboration space.</p><a class="button light-button" href="https://www.youtube.com/@nepalonlineuniversity1349/videos" target="_blank" rel="noopener noreferrer">View higher learning ↗</a></article></div>
-    </div></section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap"><div class="banner"><img src="assets/live-classes-banner.jpg" alt="Nepal Online School live classes banner: Nepal's learning won't stop" loading="lazy" width="1400" height="778"></div></div>
+</section>
 
-    <section class="section practice" id="practice"><div class="shell practice-grid">
-      <div class="practice-copy"><p class="eyebrow" data-en="MICRO-ASSESSMENT DEMO" data-np="सानो मूल्याङ्कन नमुना">MICRO-ASSESSMENT DEMO</p><h2 data-en="A small check after every unit." data-np="हरेक unit पछि सानो जाँच।">A small check after every unit.</h2><p data-en="Short true/false and multiple-choice checks give instant feedback. Progress stays on this device in the prototype; full secure exams belong in the separate Exam Nepal platform." data-np="छोटो true/false र multiple-choice प्रश्नले तुरुन्त feedback दिन्छ। Prototype मा progress यही उपकरणमा रहन्छ; पूर्ण सुरक्षित परीक्षा छुट्टै Exam Nepal platform मा हुन्छ।">Short true/false and multiple-choice checks give instant feedback. Progress stays on this device in the prototype; full secure exams belong in the separate Exam Nepal platform.</p><div class="algorithm"><span>1</span><p><b>Learn</b><small>Video, notes or activity</small></p><i>→</i><span>2</span><p><b>Check</b><small>2–5 quick questions</small></p><i>→</i><span>3</span><p><b>Act</b><small>Retry or continue</small></p></div><a class="button exam-button" href="https://nepal-online-school1.github.io/parichya-exam-nepal/" target="_blank" rel="noopener noreferrer" data-en="Go to Exam Nepal for full exams ↗" data-np="पूर्ण परीक्षाका लागि Exam Nepal जानुहोस् ↗">Go to Exam Nepal for full exams ↗</a></div>
-      <div class="quiz-card" id="quizCard"><div class="quiz-top"><span class="quiz-label">Sample unit • Digital citizenship</span><span id="quizProgress">1 / 5</span></div><div class="progress-track"><span id="progressBar"></span></div><div id="quizContent"></div><div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div><div class="quiz-actions"><button id="quizNext" type="button" class="button primary" disabled>Check answer</button><button id="quizRestart" type="button" class="text-button" hidden>Try again</button></div></div>
-    </div></section>
+<!-- ECOSYSTEM -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow" data-ne="तीन मार्ग">One mission · three paths</span>
+      <h2 data-ne="जहाँ हुनुहुन्छ त्यहीँबाट सुरु गर्नुहोस्">Start where you are. Keep moving forward.</h2>
+    </div>
+    <div class="eco">
+      <div class="eco-card"><span class="n">01</span><h3>Nepal Online School</h3><p>The non-profit foundation of free learning: videos, school and college support, exam preparation, languages and public learning resources.</p></div>
+      <div class="eco-card"><span class="n">02</span><h3>NOS Academy</h3><p>Structured, practical pathways for skills such as computers, digital literacy and professional preparation, including Loksewa classes.</p></div>
+      <div class="eco-card"><span class="n">03</span><h3>Nepal Online University</h3><p>A long-term vision for higher learning, research and partnership. It is not a formally recognized university unless and until it is approved.</p></div>
+    </div>
+  </div>
+</section>
 
-    <section class="section principles" id="about"><div class="shell"><div class="section-heading split"><div><p class="eyebrow" data-en="BUILT FOR NEPAL" data-np="नेपालका लागि निर्मित">BUILT FOR NEPAL</p><h2 data-en="Useful education must also be trustworthy." data-np="उपयोगी शिक्षा विश्वसनीय पनि हुनुपर्छ।">Useful education must also be trustworthy.</h2></div><p data-en="Founded in 2017 by Nabin Bhattarai, NOS turns years of public video teaching into a searchable nonprofit learning ecosystem — with stronger review, access and learner support." data-np="सन् २०१७ मा नबिन भट्टराईद्वारा सुरु गरिएको NOS ले वर्षौँको सार्वजनिक भिडियो शिक्षालाई अझ बलियो समीक्षा, पहुँच र learner support सहित खोज्न मिल्ने nonprofit learning ecosystem मा रूपान्तरण गर्दैछ।">Founded in 2017 by Nabin Bhattarai, NOS turns years of public video teaching into a searchable nonprofit learning ecosystem — with stronger review, access and learner support.</p></div><div class="principle-grid"><article><span>01</span><h3>Access first</h3><p>Mobile-first pages, light assets, transcripts and downloadable resources where rights permit.</p></article><article><span>02</span><h3>Curriculum clarity</h3><p>Every course states level, curriculum/version, learning outcomes, language and update date.</p></article><article><span>03</span><h3>Human review</h3><p>Content labels distinguish verified, instructor-published, legacy and needs-review material.</p></article><article><span>04</span><h3>Safe by design</h3><p>Minimal data, age-aware consent, safeguarding routes and no public learner profiles by default.</p></article></div></div></section>
-
-    <section class="section founder-section" id="founder"><div class="shell founder-grid">
-      <div><img class="founder-photo" src="assets/founder-portrait-new.jpg" width="440" height="660" loading="lazy" alt="Portrait of Nabin Bhattarai, founder of Nepal Online School"><p class="eyebrow" data-en="THE FOUNDER" data-np="संस्थापक">THE FOUNDER</p><h2 data-en="Nabin Bhattarai" data-np="नबिन भट्टराई">Nabin Bhattarai</h2>
-      <p class="lead" data-en="Founder of Nepal Online School, an IT professional with more than ten years of experience, originally from Ilam, Nepal, and now based in Queens, New York." data-np="नेपाल अनलाइन स्कुलका संस्थापक, १० वर्षभन्दा बढीको अनुभव भएका IT पेसाकर्मी। मूल घर इलाम, नेपाल; हाल क्वीन्स, न्यूयोर्कमा बस्दै आएका छन्।">Founder of Nepal Online School, an IT professional with more than ten years of experience, originally from Ilam, Nepal, and now based in Queens, New York.</p>
-      <p data-en="He grew up in a farming family in Ilam, where he learned honesty, humility and hard work. In 2017 he started NOS to offer free lessons, study materials and exam preparation to Nepali students." data-np="उनी इलामको किसान परिवारमा हुर्किए, जहाँ इमानदारी, विनम्रता र मेहनत सिके। सन् २०१७ मा उनले नेपाली विद्यार्थीका लागि निःशुल्क पाठ, अध्ययन सामग्री र परीक्षा तयारी उपलब्ध गराउन NOS सुरु गरे।">He grew up in a farming family in Ilam, where he learned honesty, humility and hard work. In 2017 he started NOS to offer free lessons, study materials and exam preparation to Nepali students.</p>
-      <p data-en="His career includes IT leadership in Kathmandu and hands-on healthcare IT support, and he continues to bring that technical experience to the platform. He also holds graduate-level study in Yoga Science, Sanskrit and Vedic traditions." data-np="उनको करिअरमा काठमाडौँमा IT नेतृत्व र स्वास्थ्य क्षेत्रको IT सहयोग समावेश छ, र त्यही प्राविधिक अनुभव उनी प्लेटफर्ममा ल्याउँछन्। उनले योग विज्ञान, संस्कृत र वैदिक परम्परामा स्नातकोत्तर तहको अध्ययन पनि गरेका छन्।">His career includes IT leadership in Kathmandu and hands-on healthcare IT support, and he continues to bring that technical experience to the platform. He also holds graduate-level study in Yoga Science, Sanskrit and Vedic traditions.</p>
-      <div class="founder-links"><a class="button secondary" href="https://bhattarainabin.github.io/about.html" target="_blank" rel="noopener noreferrer" data-en="Read his full profile ↗" data-np="पूर्ण परिचय पढ्नुहोस् ↗">Read his full profile ↗</a><a class="button secondary" href="https://www.linkedin.com/in/bhattanabinrai" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
-      <div class="founder-cards">
-        <article class="founder-card"><h3 data-en="Experience" data-np="अनुभव">Experience</h3><ul class="founder-timeline"><li><span class="founder-when" data-en="2017–present" data-np="२०१७–हालसम्म">2017–present</span><span data-en="Founder, CTO & CEO — Nepal Online School" data-np="संस्थापक, CTO र CEO — Nepal Online School">Founder, CTO & CEO — Nepal Online School</span></li><li><span class="founder-when" data-en="2025–present" data-np="२०२५–हालसम्म">2025–present</span><span data-en="IT Support Specialist & Systems Administrator — Arunachala Ashrama, Queens, New York" data-np="IT सपोर्ट विशेषज्ञ र सिस्टम एडमिनिस्ट्रेटर — Arunachala Ashrama, क्वीन्स, न्यूयोर्क">IT Support Specialist & Systems Administrator — Arunachala Ashrama, Queens, New York</span></li><li><span class="founder-when" data-en="2017–2025" data-np="२०१७–२०२५">2017–2025</span><span data-en="Network & System Administrator / IT Team Leader — Max International, Kathmandu" data-np="नेटवर्क तथा सिस्टम एडमिनिस्ट्रेटर / IT टिम लिडर — Max International, काठमाडौँ">Network & System Administrator / IT Team Leader — Max International, Kathmandu</span></li><li><span class="founder-when" data-en="2014–2017" data-np="२०१४–२०१७">2014–2017</span><span data-en="System & Network Administrator, Healthcare IT — Sooriya Healthcare & Diagnostic Center, Kathmandu" data-np="सिस्टम तथा नेटवर्क एडमिनिस्ट्रेटर, हेल्थकेयर IT — सूर्य हेल्थकेयर एण्ड डायग्नोस्टिक सेन्टर, काठमाडौँ">System & Network Administrator, Healthcare IT — Sooriya Healthcare & Diagnostic Center, Kathmandu</span></li></ul></article>
-        <article class="founder-card"><h3 data-en="Education" data-np="शिक्षा">Education</h3><ul class="founder-list"><li data-en="Master’s and Postgraduate Diploma in Yoga Science, Tribhuvan University" data-np="योग विज्ञानमा स्नातकोत्तर र पोस्टग्राजुएट डिप्लोमा, त्रिभुवन विश्वविद्यालय">Master’s and Postgraduate Diploma in Yoga Science, Tribhuvan University</li><li data-en="M.Ed. and B.Ed. in ICT, Tribhuvan University" data-np="ICT मा M.Ed. र B.Ed., त्रिभुवन विश्वविद्यालय">M.Ed. and B.Ed. in ICT, Tribhuvan University</li><li data-en="MPhil in ICT (coursework completed), Nepal Open University" data-np="ICT मा MPhil (कोर्सवर्क सम्पन्न), नेपाल खुला विश्वविद्यालय">MPhil in ICT (coursework completed), Nepal Open University</li></ul></article>
-        <article class="founder-card"><h3 data-en="Certifications" data-np="प्रमाणपत्र">Certifications</h3><p class="founder-certs">CompTIA A+, Network+, Security+, CySA+ · Microsoft AZ-900, AZ-104, MD-102, SC-200</p></article>
-      </div>
-    </div></section>
-    <section class="section story-section" id="story"><div class="shell">
-      <div class="section-heading split"><div><p class="eyebrow">OUR STORY</p><h2>Why Nepal Online School exists.</h2></div><p>In a village in Ilam, our founder, Nabin Bhattarai Nilakantha, attended a government school. He grew up knowing how much an education could mean to a family, and how hard it could be to get one when money and learning resources were limited.</p></div>
-      <div class="story-grid"><div class="story-text">
+<!-- STORY -->
+<section class="sec alt" id="story">
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <span class="eyebrow" data-ne="हाम्रो कथा">Our story</span>
+        <h2 style="margin:10px 0 18px" data-ne="गाउँको विद्यार्थीले पनि उही मौका पाउनुपर्छ">A village student deserves the same chance</h2>
+        <p>In a village in Ilam, our founder, Nabin Bhattarai Nilakantha, attended a government school. He grew up knowing how much an education could mean to a family, and how hard it could be to get one when money and learning resources were limited.</p>
         <blockquote>What would it take for a student in a village like his to get the same chance to learn as a student in Kathmandu?</blockquote>
-        <p>In 2015, the earthquake damaged schools across Nepal and interrupted children's education. Families rebuilding their homes were also trying to keep their children learning. When COVID-19 closed classrooms in 2020, families faced another challenge. A lesson could be available online, but a student still needed a device, an internet connection, and time to use both.</p>
-        <p>Those experiences shaped the purpose of Nepal Online School. We create free lessons that students can watch when they have time, pause when life calls, and return to whenever they need help. For one student, that might mean reviewing a lesson on a shared phone after dinner. For another, it might mean studying for the SEE exam after a full day of work.</p>
-        <p>Every student deserves someone who believes they can learn. We want our lessons to be one way they feel that support.</p>
-        <h3>Our journey</h3>
-        <p>While teaching cybersecurity and network engineering boot camps, Nabin noticed that bright students were struggling, not from lack of talent, but because they had never been given a strong foundation in subjects like physics and mathematics. He used the money raised from those boot camps to start Nepal Online School, a place where any student could revisit a concept again and again, for free.</p>
-        <p>Volunteer engineers, teachers, IT experts, doctors and chartered accountants joined him. Together they began recording lessons in Nepali, from the early grades up to college and professional study. Today, more than 630,000 learners follow Nepal Online School on YouTube.</p></div>
-      <img class="story-photo" src="assets/hero-classroom.jpg" width="640" height="357" loading="lazy" alt="Students in a classroom in Nepal learning with a laptop, tablets and books"></div>
-      <h3 class="block-title">Who we serve</h3><p class="block-sub">Nepal Online School is open to every learner. We are especially here for:</p>
-      <div class="story-cards"><article class="story-card"><h3>Remote villages</h3><p>Students in remote villages who have limited access to teachers, books, or extra classes.</p></article><article class="story-card"><h3>Free place to study</h3><p>Students whose families cannot afford tuition or exam preparation and need a free place to study.</p></article><article class="story-card"><h3>Balancing life</h3><p>Learners balancing school with work, farming, or family responsibilities who can study only when they find the time.</p></article><article class="story-card"><h3>Begin again</h3><p>Young people who had to pause school or college and want to begin learning again.</p></article><article class="story-card"><h3>Home and abroad</h3><p>Nepali learners at home and abroad looking for school lessons, college support, or competitive exam preparation.</p></article><article class="story-card"><h3>You are welcome here</h3><p>Whether you have ten minutes before work or an hour after dinner, you are welcome here.</p></article></div>
-      <h3 class="block-title">Our philosophy</h3><ul class="plain-list"><li><b>Education belongs to everyone.</b> A family's income, a student's address, or the hours they spend working should never decide how far they can learn.</li><li><b>Learning should fit real life.</b> Some students can study at a desk every afternoon. Others study late at night when the house is quiet and the phone is free. Both deserve lessons they can follow at their own pace.</li><li><b>Good teaching begins with care.</b> We teach in clear language, use familiar examples, and take the time to explain difficult ideas. A student should feel comfortable repeating a lesson as many times as they need.</li><li><b>Everyone deserves another chance to learn.</b> A student who missed a year, struggled with a subject, or had to leave school can begin again. We welcome learners at every age and at every stage of their education.</li><li><b>Education is a way to serve.</b> Nepal Online School is a nonprofit education initiative. When teachers share their knowledge freely, students can carry it into their families, their work, and their communities.</li></ul>
-    </div></section>
-    <section class="section mission-section" id="mission"><div class="shell">
-      <div class="mission-grid"><article class="mission-card"><p class="eyebrow">OUR MISSION</p><p class="mission-text">To make quality education free and accessible to Nepali learners through clear lessons, practical study resources, and flexible learning that fits their lives.</p></article>
-      <article class="mission-card vision"><p class="eyebrow">OUR VISION</p><p class="mission-text">A Nepal where a child growing up in a remote village has the same chance to learn and pursue their dreams as a child growing up in Kathmandu. We want every learner to have the opportunity to continue their education, build a livelihood, and contribute to their community.</p></article></div>
-      <h3 class="block-title light">Our goals</h3><ul class="plain-list goals"><li><b>Free and open to all.</b> Make quality education free and accessible to learners across Nepal, wherever they live and whatever they can afford.</li><li><b>Reach the students who need us most.</b> Serve learners who lack good schools, teachers or coaching, especially in villages and remote areas.</li><li><b>Lessons for Classes 1–12.</b> Provide free video lessons and study notes that students can learn and review at their own pace — easy to find on a phone, with downloadable notes for learners with limited internet.</li><li><b>Free exam practice.</b> Offer sample questions, mock tests and answer explanations for SEE, NEB, CMAT and other college entrance exams, and for banking exams.</li><li><b>Loksewa and government exam support.</b> Help students prepare with GK, IQ and aptitude practice.</li><li><b>Clear study guides.</b> Share free guides that explain the syllabus, help students plan their study time, and take them through lessons and exam preparation step by step.</li><li><b>Yoga, meditation and mindfulness.</b> Introduce these through beginner-friendly lessons and guided practices.</li><li><b>Spiritual and cultural learning.</b> Encourage compassion, respect and service, and share Nepal's languages, festivals, traditions and stories from its diverse communities.</li><li><b>Always free.</b> Keep everything free, with no paywalls, as a non-profit.</li><li><b>Bring educators and communities together.</b> Invite teachers, volunteers and supporters to share what they know and help us reach students who need more learning support.</li><li><b>Build a real organization.</b> Grow into a full organization, with a physical office in Nepal and hired staff.</li></ul>
-      <div class="dream-row"><div><h3 class="block-title light">Our bigger dream</h3><p class="block-sub light">Free lessons are only the beginning. Our long-term goals are to:</p><ul class="dream-list"><li>Create videos on every topic, from kindergarten to Master's level, in Nepali.</li><li>Make learning accessible to people with disabilities through audio and video.</li><li>Offer skill training in computers and soft skills.</li><li>Run health and psychology awareness programs.</li><li>Help students who dropped out learn skills that lead to work.</li><li>Build an IT study community that prepares students for technology careers.</li></ul></div><img src="assets/help-notes-poster.jpg" width="420" height="504" loading="lazy" alt="Nepal Online School poster about free study notes and help"></div>
-      <p class="promise"><b>Our promise.</b> We are committed to keeping our lessons free and making them easier to reach. Whether you are preparing for your first school exam or returning to your studies after years away, we will meet you with the same respect and care.</p>
-    </div></section>
-    <section class="section faq-section" id="faq"><div class="shell faq-grid"><div><p class="eyebrow">FAQ &amp; SUPPORT</p><h2>Frequently asked questions</h2><div class="faq-list"><details class="faq-item" open><summary>Is Nepal Online School really free?</summary><p>Yes. Every lesson is free to watch, and we are a non-profit initiative.</p></details><details class="faq-item"><summary>Who can learn here?</summary><p>Any student, of any age, in Nepal or abroad.</p></details><details class="faq-item"><summary>Do I need a computer?</summary><p>No. Our lessons are made to work on a phone.</p></details><details class="faq-item"><summary>Can I study for Lok Sewa and bank exams?</summary><p>Yes. We have dedicated preparation lessons for Lok Sewa, banking and entrance exams.</p></details><details class="faq-item"><summary>How can I help?</summary><p>Share our lessons, volunteer as a teacher or editor, or support our mission.</p></details></div></div>
-      <aside class="faq-aside"><img src="assets/volunteer-poster.jpg" width="420" height="560" loading="lazy" alt="Poster inviting volunteers to become a contributor to Nepal Online School"><p><b>Become a contributor.</b> Share our lessons, volunteer as a teacher or editor, or support our mission.</p><a class="button primary" href="#join">Get involved</a></aside></div></section>
-    <section class="section roadmap" id="roadmap"><div class="shell roadmap-grid"><div><p class="eyebrow" data-en="A 50-YEAR NORTH STAR" data-np="५० वर्षको दिशासूचक">A 50-YEAR NORTH STAR</p><h2 data-en="Build the learning public infrastructure in stages." data-np="सिकाइको सार्वजनिक पूर्वाधार चरणबद्ध रूपमा बनाऔँ।">Build the learning public infrastructure in stages.</h2><p data-en="The website is the foundation, not the finish line. Each horizon adds capability only after governance, quality and learner evidence are ready." data-np="वेबसाइट आधार हो, अन्तिम बिन्दु होइन। governance, quality र learner evidence तयार भएपछि मात्र हरेक चरणमा नयाँ क्षमता थपिन्छ।">The website is the foundation, not the finish line. Each horizon adds capability only after governance, quality and learner evidence are ready.</p></div><div class="timeline"><article class="active"><b>Now–1 year</b><h3>Organize and earn trust</h3><p>Searchable catalog, course metadata, policy foundation, playlist mapping and content QA.</p></article><article><b>1–5 years</b><h3>Structured learning</h3><p>Accounts, progress, assessments, teacher tools, offline packs and regional pilots.</p></article><article><b>5–15 years</b><h3>National learning network</h3><p>Community hubs, interoperable records, stronger TVET and multilingual content.</p></article><article><b>15–50 years</b><h3>Open higher-learning ecosystem</h3><p>Research, partnerships and formally approved academic pathways where lawful and ready.</p></article></div></div></section>
+        <p>In 2015, the earthquake damaged schools across Nepal and interrupted children's education. When COVID-19 closed classrooms in 2020, families faced another challenge: a lesson could be available online, but a student still needed a device, an internet connection, and time to use both.</p>
+        <p>Those experiences shaped the purpose of Nepal Online School. We create free lessons that students can watch when they have time, pause when life calls, and return to whenever they need help. Every student deserves someone who believes they can learn.</p>
+        <div class="journey">
+          <h3>From a classroom problem to a movement for 630,000+ learners</h3>
+          <p>While teaching cybersecurity and network engineering boot camps, Nabin noticed that bright students were struggling, not from lack of talent, but because they had never been given a strong foundation in subjects like physics and mathematics.</p>
+          <p>He used the money raised from those boot camps to start Nepal Online School. Volunteer engineers, teachers, IT experts, doctors and chartered accountants joined him, recording lessons in Nepali from the early grades up to college and professional study.</p>
+        </div>
+      </div>
+      <div class="photo"><img src="assets/students-poster.jpg" alt="Nepali students studying together" loading="lazy" width="900" height="900"></div>
+    </div>
+    <div class="sec-head" style="margin:56px 0 0"><span class="eyebrow" data-ne="हामी कसका लागि">Who we serve</span><h2 style="margin-top:10px" data-ne="हरेक सिक्नेका लागि खुला">Open to every learner</h2></div>
+    <div class="serve">
+      <div><h3>Remote villages</h3><p>Students in remote villages who have limited access to teachers, books, or extra classes.</p></div>
+      <div><h3>A free place to study</h3><p>Students whose families cannot afford tuition or exam preparation.</p></div>
+      <div><h3>Balancing life</h3><p>Learners balancing school with work, farming, or family responsibilities.</p></div>
+      <div><h3>Begin again</h3><p>Young people who had to pause school or college and want to begin learning again.</p></div>
+      <div><h3>Home and abroad</h3><p>Nepali learners at home and abroad preparing for school, college, or competitive exams.</p></div>
+      <div><h3>You are welcome here</h3><p>Whether you have ten minutes before work or an hour after dinner, you are welcome here.</p></div>
+    </div>
+  </div>
+</section>
 
-    <section class="section join" id="join"><div class="shell join-grid"><div><p class="eyebrow" data-en="COMMUNITY-POWERED" data-np="समुदायद्वारा सञ्चालित">COMMUNITY-POWERED</p><h2 data-en="The next great lesson may come from you." data-np="अर्को उत्कृष्ट पाठ तपाईंबाट आउन सक्छ।">The next great lesson may come from you.</h2><p data-en="Teach, review, translate, mentor, improve accessibility, support technology or partner with NOS. Clear roles keep contributions safe and useful." data-np="पढाउनुहोस्, समीक्षा वा अनुवाद गर्नुहोस्, mentor बन्नुहोस्, accessibility वा technology सुधार्नुहोस्, अथवा NOS सँग साझेदारी गर्नुहोस्। स्पष्ट भूमिकाले योगदान सुरक्षित र उपयोगी बनाउँछ।">Teach, review, translate, mentor, improve accessibility, support technology or partner with NOS. Clear roles keep contributions safe and useful.</p><div class="hero-actions"><a class="button primary" href="https://forms.gle/CoYBs6ppzaTkUxKH9" target="_blank" rel="noopener noreferrer" data-en="Volunteer with NOS ↗" data-np="NOS मा स्वयंसेवा गर्नुहोस् ↗">Volunteer with NOS ↗</a><a class="button secondary" href="mailto:info@nepalonlineschool.com?subject=Partnership%20with%20Nepal%20Online%20School" data-en="Discuss a partnership" data-np="साझेदारीबारे छलफल गर्नुहोस्">Discuss a partnership</a></div></div><div class="contact-card"><p class="contact-label">DIRECT CONTACT</p><a href="mailto:info@nepalonlineschool.com">info@nepalonlineschool.com</a><a href="tel:+9779849595895">+977 984 959 5895</a><a href="https://wa.me/9779849595895" target="_blank" rel="noopener noreferrer">WhatsApp message ↗</a><hr><p>For learner help, teaching, partnerships, media, privacy or safeguarding, include your reason and the related course/video link.</p></div></div></section>
-  </main>
+<!-- MISSION -->
+<section class="sec mission" id="mission">
+  <div class="wrap">
+    <div class="mv">
+      <div><span class="eyebrow" data-ne="हाम्रो ध्येय">Our mission</span><p>To make quality education free and accessible to Nepali learners through clear lessons, practical study resources, and flexible learning that fits their lives.</p></div>
+      <div><span class="eyebrow" data-ne="हाम्रो दृष्टि">Our vision</span><p>A Nepal where a child growing up in a remote village has the same chance to learn and pursue their dreams as a child growing up in Kathmandu.</p></div>
+    </div>
+    <h3 style="margin:48px 0 4px;font-size:26px" data-ne="हाम्रा लक्ष्य">Our goals</h3>
+    <div class="goals">
+      <div class="goal"><b>Keep our resources free</b><span>Lessons and study materials without tuition or subscription fees.</span></div>
+      <div class="goal"><b>Reach students with limited internet</b><span>Phone-friendly lessons, shorter videos and downloadable notes for low data.</span></div>
+      <div class="goal"><b>Support learners from school to their next step</b><span>Grades 1–12, SEE and NEB, college and university, Loksewa and other exams.</span></div>
+      <div class="goal"><b>Build understanding and confidence</b><span>Explain difficult ideas step by step, with practice and review.</span></div>
+      <div class="goal"><b>Bring educators and communities together</b><span>Teachers, volunteers and supporters sharing what they know.</span></div>
+      <div class="goal"><b>Build a real organization</b><span>Grow into a full organization with a physical office in Nepal and hired staff.</span></div>
+    </div>
+    <div class="dream">
+      <div>
+        <h3 style="font-size:28px" data-ne="हाम्रो ठूलो सपना">Our bigger dream</h3>
+        <p style="color:#cfe0f5;margin:10px 0 0">Free lessons are only the beginning. Our long-term goals are to:</p>
+        <ul>
+          <li>Create videos on every topic, from kindergarten to Master's level, in Nepali.</li>
+          <li>Make learning accessible to people with disabilities through audio and video.</li>
+          <li>Offer skill training in computers, soft skills, yoga and meditation.</li>
+          <li>Run health and psychology awareness programs.</li>
+          <li>Help students who dropped out learn skills that lead to work.</li>
+          <li>Build an IT study community that prepares students for technology careers.</li>
+        </ul>
+      </div>
+      <img src="assets/help-notes-poster.jpg" alt="Help share books and notes poster for Nepali students" loading="lazy" width="800" height="966">
+    </div>
+  </div>
+</section>
 
-  <footer class="footer"><div class="shell footer-grid"><div class="footer-brand"><a class="brand" href="#top"><img src="assets/favicon.svg" width="48" height="48" alt=""><span><b>Nepal Online School</b><small>Education for everyone</small></span></a><p>A nonprofit open-learning initiative building accessible, Nepal-focused education from school to lifelong learning.</p></div><div><h2>Learn</h2><a href="#learn">Course explorer</a><a href="#channels">Video library</a><a href="#practice">Unit practice</a><a href="https://nepal-online-school1.github.io/parichya-exam-nepal/" target="_blank" rel="noopener noreferrer">Exam Nepal ↗</a></div><div><h2>Organization</h2><a href="#about">About NOS</a><a href="#roadmap">50-year vision</a><a href="#join">Volunteer</a><a href="mailto:info@nepalonlineschool.com">Contact</a></div><div><h2>Trust</h2><a href="privacy.html">Privacy</a><a href="safeguarding.html">Safeguarding</a><a href="terms.html">Terms & content policy</a><a href="mailto:info@nepalonlineschool.com?subject=Report%20a%20content%20error">Report an error</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> Nepal Online School. Learning content remains subject to its stated rights and licences.</span><div><a href="https://www.facebook.com/NepalOnlineSchool" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/nepalonlineschoolnonprofit" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@nepalonlineschoolnonprofit" target="_blank" rel="noopener noreferrer">YouTube</a></div></div></footer>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="data/courses.js"></script><script src="data/playlists.js"></script><script src="app.js" defer></script>
+<!-- FOUNDER -->
+<section class="sec" id="founder">
+  <div class="wrap">
+    <div class="founder">
+      <div class="pic">
+        <img src="assets/nabin-portrait.jpg" alt="Portrait of Nabin Bhattarai Nilakantha, founder of Nepal Online School" loading="lazy" width="900" height="1219">
+        <div class="badge"><img src="assets/logo.png" alt="" aria-hidden="true"><div><b>Founder, CTO &amp; CEO</b>Nepal Online School</div></div>
+      </div>
+      <div>
+        <span class="eyebrow" data-ne="संस्थापकलाई चिनौँ">Meet the founder</span>
+        <h2 style="margin:10px 0 0">Nabin Bhattarai Nilakantha</h2>
+        <p class="role">Founder, CTO &amp; CEO · Nepal Online School (since 2017)</p>
+        <p>Born in a village in Ilam, Nabin studied in a government school and carried the memory of that struggle into a career in technology and education. He holds a B.Ed. and M.Ed. in ICT from Tribhuvan University, a master's degree in yoga therapy, and more than ten years of IT experience.</p>
+        <p>He leads Nepal Online School as a non-profit service to Nepali students, and today works as a Network and System Administrator in New York.</p>
+        <div class="facts">
+          <div><b>10+</b><span>years in IT</span></div>
+          <div><b>2017</b><span>founded NOS</span></div>
+          <div><b>630,000+</b><span>learners served</span></div>
+        </div>
+        <div class="links">
+          <a class="btn btn-navy" href="https://bhattarainabin.github.io/about.html" target="_blank" rel="noopener">Full profile (English) ↗</a>
+          <a class="btn btn-ghost" href="https://bhattarainabin.github.io/about-ne.html" target="_blank" rel="noopener">पूर्ण परिचय (नेपाली) ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/bhattanabinrai" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="sec alt" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-ne="५०+ वर्षको दृष्टि">The 50-year vision</span>
+      <h2 data-ne="सिकाइको सार्वजनिक पूर्वाधार चरणबद्ध रूपमा बनाऔँ">Build learning infrastructure in stages</h2>
+    </div>
+    <div class="road">
+      <div class="step"><i>NOW–1 YEAR</i><h3>Organize and earn trust</h3><p>Searchable catalog, course metadata, playlist mapping and content quality checks.</p></div>
+      <div class="step"><i>1–5 YEARS</i><h3>Structured learning</h3><p>Progress guides, practice checks, teacher tools, offline packs and regional pilots.</p></div>
+      <div class="step"><i>5–15 YEARS</i><h3>National learning network</h3><p>Community hubs, stronger TVET and multilingual content.</p></div>
+      <div class="step"><i>15–50 YEARS</i><h3>Open higher-learning ecosystem</h3><p>Research, partnerships and formally approved academic pathways where lawful and ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow" data-ne="सहयोग">FAQ &amp; support</span><h2 data-ne="बारम्बार सोधिने प्रश्न">Frequently asked questions</h2></div>
+    <div class="faq">
+      <details><summary>Is Nepal Online School really free?</summary><p>Yes. Every lesson is free to watch, and we are a non-profit initiative.</p></details>
+      <details><summary>Who can learn here?</summary><p>Any student, of any age, in Nepal or abroad.</p></details>
+      <details><summary>Do I need a computer?</summary><p>No. Our lessons are made to work on a phone.</p></details>
+      <details><summary>Can I study for Loksewa and bank exams?</summary><p>Yes. We have dedicated preparation lessons for Loksewa, banking and entrance exams.</p></details>
+      <details><summary>How can I help?</summary><p>Share our lessons, volunteer as a teacher or editor, or support our mission.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- INVOLVE -->
+<section class="sec alt" id="involve">
+  <div class="wrap">
+    <div class="involve">
+      <img src="assets/volunteer-poster.jpg" alt="Poster: NOS is seeking volunteers to join the mentoring program team" loading="lazy" width="800" height="1131">
+      <div>
+        <span class="eyebrow" data-ne="सहभागी हुनुहोस्">Get involved</span>
+        <h2 style="margin:10px 0 14px" data-ne="अर्को उत्कृष्ट पाठ तपाईंबाट आउन सक्छ">The next great lesson may come from you</h2>
+        <p class="lead">NOS is seeking volunteers to join our mentoring program team. Share our lessons, volunteer as a teacher or editor, or support our mission.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:info@nepalonlineschool.com?subject=Volunteer%20with%20Nepal%20Online%20School" data-ne="स्वयंसेवक बन्नुहोस्">Become a contributor</a>
+          <a class="btn btn-ghost" href="mailto:info@nepalonlineschool.com?subject=Partnership%20with%20Nepal%20Online%20School" data-ne="साझेदारीबारे कुरा गर्नुहोस्">Discuss a partnership</a>
+        </div>
+        <div class="contact-card">
+          <a href="mailto:info@nepalonlineschool.com">✉ info@nepalonlineschool.com</a>
+          <a href="tel:+9779849595895">☎ +977-9849595895</a>
+          <a href="https://wa.me/9779849595895" target="_blank" rel="noopener">WhatsApp message ↗</a>
+          <small>For learner help, teaching, partnerships or media, include your reason and the course or video link.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand"><img src="assets/logo.png" alt="Nepal Online School seal"><b>Nepal Online School</b></div>
+        <p>To make quality education free and accessible to Nepali learners through clear lessons, practical study resources, and flexible learning that fits their lives.</p>
+        <p data-ne="निःशुल्क गुणस्तरीय शिक्षा सबैको लागि">Free quality education for all.</p>
+        <div class="social">
+          <a href="https://facebook.com/NepalOnlineSchool" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://instagram.com/nepalonlineschoolnonprofit/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/results?search_query=Nepal+Online+School" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://t.me/nepalonlineschoolofficial" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://vb.me/nepalonlineschool_np2021" target="_blank" rel="noopener">Viber</a>
+        </div>
+      </div>
+      <div><h4>Students</h4><a href="#library">Course library</a><a href="#library" data-q="SEE">Class 10 (SEE)</a><a href="#library">Loksewa &amp; banking prep</a><a href="#library">Computer, IT &amp; networking</a></div>
+      <div><h4>Organization</h4><a href="#story">Our story</a><a href="#mission">Mission &amp; vision</a><a href="#founder">Founder</a><a href="#roadmap">50-year vision</a><a href="#faq">FAQ &amp; support</a></div>
+      <div><h4>Get involved</h4><a href="#involve">Become a contributor</a><a href="mailto:info@nepalonlineschool.com">Email us</a><a href="https://wa.me/9779849595895" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <div class="copy"><span>© <span id="year">2026</span> Nepal Online School — Non-profit organization</span><span><a href="privacy.html" style="display:inline">Privacy</a> · <a href="safeguarding.html" style="display:inline">Safeguarding</a> · <a href="terms.html" style="display:inline">Terms</a> · www.nepalonlineschool.org</span></div>
+  </div>
+</footer>
+
+<script src="courses.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
